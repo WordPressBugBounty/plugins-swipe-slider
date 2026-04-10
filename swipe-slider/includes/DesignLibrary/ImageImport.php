@@ -3,7 +3,7 @@ namespace EVSS\DesignLibrary;
 
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-if( !class_exists( 'ImageImport' ) ){
+if( !class_exists( 'ImageImport' ) ) {
 	class ImageImport {
 		private $alreadyImportedIDs = [];
 
@@ -56,7 +56,7 @@ if( !class_exists( 'ImageImport' ) ){
 	
 			// Step 3: Replace mapping links.
 			foreach ( $link_mapping as $old_url => $new_url ) {
-				$old_url = (string) $old_url;
+				$old_url = ( string ) $old_url;
 				$content = str_replace( $old_url, $new_url, $content );
 	
 				// Replace the slashed URLs if any exist.

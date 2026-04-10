@@ -1,14 +1,14 @@
 <?php
 $id = wp_unique_id( 'evssSlider-' );
-$newAttr = $attributes;
+$newAttr = $attributes ?? [];
 extract( $newAttr );
 
 foreach ( $slides as $index => $slide ) {
 	$newAttr['slides'][$index]['content'] = '';
 }
 
-if( !function_exists( 'evssAllowedHTML' ) ){
-	function evssAllowedHTML(){
+if( !function_exists( 'evssAllowedHTML' ) ) {
+	function evssAllowedHTML() {
 		global $allowedposttags;
 
 		return wp_parse_args( [

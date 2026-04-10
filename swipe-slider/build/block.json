@@ -1,10 +1,10 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 2,
+  "apiVersion": 3,
   "name": "evb/slider",
   "title": "Swipe Slider",
   "description": "Make dynamic slider",
-  "version": "0.22",
+  "version": "0.23",
   "category": "widgets",
   "keywords": [
     "carousel",
@@ -272,7 +272,7 @@
           "iconSize": 44,
           "placement": "inside",
           "position": "center",
-          "color": "#5465ff"
+          "color": "#1d0bbd"
         },
         "pagination": {
           "placement": "inside",

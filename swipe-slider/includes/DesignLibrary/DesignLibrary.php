@@ -5,21 +5,20 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 
 require_once EVSS_DIR_PATH . 'includes/DesignLibrary/ImageImport.php';
 
-if( !class_exists('DesignLibrary') ){
-	class DesignLibrary{
-		// private $url = 'http://localhost/dev';
+if( !class_exists( 'DesignLibrary' ) ) {
+	class DesignLibrary {
 		private $url = 'https://demo.pluginenvision.com';
 
-		public function __construct(){
+		public function __construct() {
 			add_action( 'wp_ajax_evssDesignLibraryTaxonomies', [$this, 'evssDesignLibraryTaxonomies'] );
 			add_action( 'wp_ajax_evssDesignLibraryTemplates', [$this, 'evssDesignLibraryTemplates'] );
 			add_action( 'wp_ajax_evssDesignLibraryTemplateImport', [$this, 'evssDesignLibraryTemplateImport'] );
 		}
 
-		function evssDesignLibraryTaxonomies(){
+		function evssDesignLibraryTaxonomies() {
 			$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) ?? null;
 
-			if( !wp_verify_nonce( $nonce, 'wp_rest' )){
+			if( !wp_verify_nonce( $nonce, 'wp_rest' ) ) {
 				wp_send_json_error( 'Invalid Request' );
 			}
 
@@ -28,10 +27,10 @@ if( !class_exists('DesignLibrary') ){
 			wp_send_json_success( $data );
 		}
 
-		function evssDesignLibraryTemplates(){
+		function evssDesignLibraryTemplates() {
 			$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? null ) );
 
-			if( !wp_verify_nonce( $nonce, 'wp_rest' )){
+			if( !wp_verify_nonce( $nonce, 'wp_rest' ) ) {
 				wp_send_json_error( 'Invalid Request' );
 			}
 
@@ -45,22 +44,22 @@ if( !class_exists('DesignLibrary') ){
 
 				$data = json_decode( wp_remote_retrieve_body( $response ) );
 				wp_send_json_success( $data );
-			} catch (\Throwable $th) {
+			} catch ( \Throwable $th ) {
 				wp_send_json_error( $th->getMessage() );
 			}
 		}
 
-		function evssDesignLibraryTemplateImport(){
+		function evssDesignLibraryTemplateImport() {
 			$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? null ) );
 
-			if( !wp_verify_nonce( $nonce, 'wp_rest' )){
+			if( !wp_verify_nonce( $nonce, 'wp_rest' ) ) {
 				wp_send_json_error( 'Invalid Request' );
 			}
 
 			try {
-				$data = ( new \EVSS\DesignLibrary\ImageImport())->maybeImportImages( wp_unslash( $_POST['original_content'] ?? '' ) );
+				$data = ( new \EVSS\DesignLibrary\ImageImport() )->maybeImportImages( wp_unslash( $_POST['original_content'] ?? '' ) );
 				wp_send_json_success( $data );
-			} catch (\Throwable $th) {
+			} catch ( \Throwable $th ) {
 				wp_send_json_error( $th->getMessage() );
 			}
 		}

@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/pluginenvision
 Tags: block, carousel, content slider, responsive slider, interactive slider
 Requires at least: 6.5+
 Tested up to: 6.9
-Stable tag: 0.22
+Stable tag: 0.23
 Requires PHP: 7.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -27,13 +27,13 @@ Boost engagement with interactive features and showcase your content in a visual
 
 **Swipe Slider is the perfect solution for:**
 
-- **Photographers & Artists**: Showcase your portfolio with stunning visuals.
-- **Bloggers & Storytellers**: Captivate your audience with engaging content.
-- **Businesses & Marketers**: Make a lasting impression with interactive sliders.
+- **Photographers & artists**: Showcase your portfolio with stunning visuals.
+- **Bloggers & storytellers**: Captivate your audience with engaging content.
+- **Businesses & marketers**: Make a lasting impression with interactive sliders.
 
 Download Swipe Slider today and take your website to the next level!
 
-**🌟 Unlock More Flexibility! Use the [Blocks to ShortCode](https://pluginenvision.com/plugins/blocks-to-shortcode/) plugin to **convert any blocks into shortcodes** and embed them anywhere! 🚀**
+**🌟 Unlock More Flexibility! Use the [Blocks to Shortcode](https://pluginenvision.com/plugins/blocks-to-shortcode/) plugin to **convert any blocks into shortcodes** and embed them anywhere! 🚀**
 
 
 = Swipe Slider Features =
@@ -150,6 +150,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 0.23 - 10th April 26 =
+* **New:** Admin Dashboard providing a centralized interface.
+* **Fix:** Data sanitization and input validation to address security vulnerabilities.
 
 = 0.22 - 6th August 25 =
 * Fix Import Presets/Patterns layout issue.
