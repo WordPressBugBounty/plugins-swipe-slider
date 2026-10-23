@@ -2,8 +2,8 @@
 Contributors: pluginenvision, freemius
 Donate link: https://www.buymeacoffee.com/pluginenvision
 Tags: block, carousel, content slider, responsive slider, interactive slider
-Requires at least: 6.5+
-Tested up to: 6.9
+Requires at least: 6.5
+Tested up to: 7.0
 Stable tag: 0.23
 Requires PHP: 7.2
 License: GPLv3 or later
@@ -110,8 +110,9 @@ Download Swipe Slider today and take your website to the next level!
 * For installation assistance, click on the **Installation** tab.
 
 
-= Feedback =
-- Did you find this plugin helpful or have any concerns? Do you have a feature request? [Please share your feedback with us](https://pluginenvision.com/contact 'Send feedback')
+### Feedback
+
+#### Was this plugin useful to you? Or do you have any concerns? Have a feature request? [Send us your feedback](https://pluginenvision.com/support/ 'Send your feedback')
 
 
 == Installation ==
