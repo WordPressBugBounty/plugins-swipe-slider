@@ -59,7 +59,8 @@ if ( ! trait_exists( __NAMESPACE__ . '\\Persistence' ) ) {
 		}
 
 		private function save_accounts( $accounts ) {
-			\update_option( $this->get_option_key(), $accounts );
+			// Disable autoload so this option is not loaded on every WP request.
+			\update_option( $this->get_option_key(), $accounts, false );
 		}
 
 		public function get_plugin_data( $key, $default = null ) {

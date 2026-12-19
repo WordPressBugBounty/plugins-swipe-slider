@@ -8,6 +8,9 @@ if( !class_exists( 'ImageImport' ) ) {
 		private $alreadyImportedIDs = [];
 
 		public function maybeImportImages( $content ) {
+			if ( ! is_string( $content ) || strlen( $content ) > 1048576 ) {
+				return is_string( $content ) ? $content : '';
+			}
 			// Extract all links.
 			preg_match_all( '#\bhttps?://[^,\s()<>]+(?:\([\w\d]+\)|([^,[:punct:]\s]|/))#', $content, $match );
 	
@@ -23,7 +26,7 @@ if( !class_exists( 'ImageImport' ) ) {
 			$other_links = [];
 	
 			// Extract normal and image links.
-			foreach ( $all_links as $key => $link ) {
+			foreach ( array_slice( $all_links, 0, 20 ) as $link ) {
 				if ( $this->isValidImage( $link ) ) {
 					// Avoid *-150x, *-300x and *-1024x images.
 					if (
@@ -117,27 +120,42 @@ if( !class_exists( 'ImageImport' ) ) {
 				$filename = 'unsplash-photo-' . $attachment['id'] . '.jpg';
 			}
 	
-			$file_content = wp_remote_retrieve_body(
-				wp_safe_remote_get( $attachment['url'], [ 'timeout' => '60' ] )
-			);
+			$response = wp_safe_remote_get( $attachment['url'], [ 'timeout' => 15, 'limit_response_size' => 5242880 ] );
+			if ( is_wp_error( $response ) ) {
+				return $attachment;
+			}
+			$status_code = wp_remote_retrieve_response_code( $response );
+			if ( $status_code < 200 || $status_code >= 300 ) {
+				return $attachment;
+			}
+			$file_content = wp_remote_retrieve_body( $response );
 	
 			// Empty file content?
 			if ( empty( $file_content ) ) {
 				return $attachment;
 			}
+
+			$image_info = getimagesizefromstring( $file_content );
+			$allowed_image_types = [ 'image/jpeg', 'image/png', 'image/gif', 'image/webp' ];
+			if ( ! $image_info || empty( $image_info['mime'] ) || ! in_array( $image_info['mime'], $allowed_image_types, true ) || empty( $image_info[0] ) || empty( $image_info[1] ) || $image_info[0] * $image_info[1] > 40000000 ) {
+				return $attachment;
+			}
 	
 			$upload = wp_upload_bits( $filename, null, $file_content );
+			if ( ! empty( $upload['error'] ) ) {
+				return $attachment;
+			}
 	
 			$post = [
 				'post_title' => $filename,
 				'guid' => $upload['url'],
 			];
 	
-			$info = wp_check_filetype( $upload['file'] );
-			if ( $info ) {
+			$info = wp_check_filetype( $filename );
+			if ( ! empty( $info['type'] ) && $info['type'] === $image_info['mime'] ) {
 				$post['post_mime_type'] = $info['type'];
 			} else {
-				// For now just return the origin attachment.
+				wp_delete_file( $upload['file'] );
 				return $attachment;
 			}
 	

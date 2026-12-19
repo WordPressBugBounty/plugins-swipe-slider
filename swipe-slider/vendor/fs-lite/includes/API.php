@@ -18,7 +18,9 @@ if ( ! trait_exists( __NAMESPACE__ . '\\API' ) ) {
 			if ( \in_array( $method, array( 'POST', 'PUT' ) ) ) {
 				$content_type = 'application/json';
 				if ( ! empty( $params ) ) {
-					$content_md5 = \md5( \json_encode( $params ) );
+					// wp_json_encode returns false on encoding errors; guard to keep signature valid.
+					$json        = \wp_json_encode( $params );
+					$content_md5 = $json ? \md5( $json ) : '';
 				}
 			}
 
@@ -38,10 +40,23 @@ if ( ! trait_exists( __NAMESPACE__ . '\\API' ) ) {
 				'timeout'	=> 15,
 			);
 			if ( ! empty( $params ) ) {
-				$args['body'] = \json_encode( $params );
+				// Guard: wp_json_encode returns false on encoding error; don't send a false body.
+				$encoded_body = \wp_json_encode( $params );
+				if ( $encoded_body ) {
+					$args['body'] = $encoded_body;
+				}
 			}
 
 			$response = \wp_remote_request( $url, $args );
+			if ( \is_wp_error( $response ) ) {
+				return $response;
+			}
+
+			$status_code = \wp_remote_retrieve_response_code( $response );
+			if ( $status_code < 200 || $status_code >= 300 ) {
+				return new \WP_Error( 'fs_lite_api_error', \sprintf( 'Freemius API returned HTTP %d.', $status_code ) );
+			}
+
 			return $this->decode_response( $response );
 		}
 
@@ -88,7 +103,10 @@ if ( ! trait_exists( __NAMESPACE__ . '\\API' ) ) {
 			if ( \is_wp_error( $response ) ) {
 				return $response;
 			}
-			return \json_decode( \wp_remote_retrieve_body( $response ), true );
+			$body    = \wp_remote_retrieve_body( $response );
+			$decoded = \json_decode( $body, true );
+			// Return empty array on null/malformed JSON so callers can safely use array functions.
+			return \is_array( $decoded ) ? $decoded : array();
 		}
 
 		private function base64_url_encode( $data ) {

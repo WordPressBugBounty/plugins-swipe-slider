@@ -2,36 +2,907 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Swipe Slider 0.23\n"
+"Project-Id-Version: Swipe Slider 0.24\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/swipe-slider\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-10T12:22:16+00:00\n"
+"POT-Creation-Date: 2026-12-19T16:56:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.9.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swipe-slider\n"
 
 #. Plugin Name of the plugin
+#: swipe-slider.php
+#: includes/Admin/Submenu.php:19
 msgid "Swipe Slider"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: swipe-slider.php
 msgid "https://pluginenvision.com/plugins/swipe-slider"
 msgstr ""
 
 #. Description of the plugin
+#: swipe-slider.php
 msgid "Make dynamic slider with solid, gradient, or image background."
 msgstr ""
 
 #. Author of the plugin
+#: swipe-slider.php
 msgid "Plugin Envision"
 msgstr ""
 
 #. Author URI of the plugin
+#: swipe-slider.php
 msgid "https://pluginenvision.com"
+msgstr ""
+
+#: includes/Admin/Submenu.php:18
+msgid "Swipe Slider - Plugin Envision"
+msgstr ""
+
+#: includes/DesignLibrary/DesignLibrary.php:29
+#: includes/DesignLibrary/DesignLibrary.php:46
+#: includes/DesignLibrary/DesignLibrary.php:73
+#: includes/DesignLibrary/DesignLibrary.php:118
+msgid "Invalid Request"
+msgstr ""
+
+#: includes/DesignLibrary/DesignLibrary.php:33
+#: includes/DesignLibrary/DesignLibrary.php:50
+#: includes/DesignLibrary/DesignLibrary.php:77
+#: includes/DesignLibrary/DesignLibrary.php:122
+msgid "Unauthorized permission"
+msgstr ""
+
+#: includes/DesignLibrary/DesignLibrary.php:54
+#: includes/DesignLibrary/DesignLibrary.php:81
+#: includes/DesignLibrary/DesignLibrary.php:126
+msgid "Not connected to Design Library."
+msgstr ""
+
+#: includes/DesignLibrary/DesignLibrary.php:132
+msgid "Template content is too large."
+msgstr ""
+
+#: swipe-slider.php:90
+msgid "Dashboard"
+msgstr ""
+
+#: swipe-slider.php:94
+msgid "Get Pro"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plugin Settings"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Manage Design Library connection and uninstall cleanup preferences."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Design Library"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Control whether Swipe Slider can connect to demo.pluginenvision.com to load presets, patterns, and demos in the block editor."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Connect to Design Library"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Allow fetching template categories and listings from demo.pluginenvision.com when using Import Preset/Pattern/Demo."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Uninstall Data Cleanup"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Control what happens to your stored plugin options and imported template image metadata when Swipe Slider is deleted from WordPress."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Delete All Plugin Data on Uninstall"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "When enabled, uninstalling this plugin permanently deletes evssOptions and imported template image metadata from your WordPress database."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Warning: Permanent Data Deletion Enabled"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Data Preservation Notice"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Deleting this plugin from Plugins → Installed Plugins will permanently erase evssOptions and _pev_templates_img post metadata from your database. This action cannot be undone."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "While disabled, evssOptions stay safely in your database if you deactivate or uninstall the plugin, preserving your preferences when reinstalling."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Settings saved."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Failed to save settings."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Saving..."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Save Settings"
+msgstr ""
+
+#: build/editor.js:1
+msgid "GENERAL"
+msgstr ""
+
+#: build/editor.js:1
+msgid "OPTIONS"
+msgstr ""
+
+#: build/editor.js:1
+msgid "STYLE"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Previous Slide"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Next Slide"
+msgstr ""
+
+#: build/editor.js:1
+#: build/editor.js:33
+#: build/editor.js:42
+msgid "Color"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Gradient"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Image"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Left to Right"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Right to Left"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Horizontal"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Vertical"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Disabled"
+msgstr ""
+
+#: build/editor.js:1
+#: build/editor.js:18
+msgid "Loop"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Rewind"
+msgstr ""
+
+#: build/editor.js:1
+#: build/editor.js:57
+msgid "Slide"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Fade"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Cube"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Flip"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Coverflow"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Cards"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Creative"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Default"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Preset 1"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Preset 2"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Preset 3"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Preset 4"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Preset 5"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Preset 6"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Ease"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Ease In"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Ease Out"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Ease In Out"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Linear"
+msgstr ""
+
+#: build/editor.js:1
+msgid "chevron"
+msgstr ""
+
+#: build/editor.js:1
+msgid "angle"
+msgstr ""
+
+#: build/editor.js:1
+msgid "angles"
+msgstr ""
+
+#: build/editor.js:1
+msgid "arrow"
+msgstr ""
+
+#: build/editor.js:1
+msgid "arrowLong"
+msgstr ""
+
+#: build/editor.js:1
+msgid "circleArrowFill"
+msgstr ""
+
+#: build/editor.js:1
+msgid "circleFill"
+msgstr ""
+
+#: build/editor.js:1
+msgid "circle"
+msgstr ""
+
+#: build/editor.js:1
+msgid "long"
+msgstr ""
+
+#: build/editor.js:1
+msgid "caret"
+msgstr ""
+
+#: build/editor.js:1
+msgid "squareCaret"
+msgstr ""
+
+#: build/editor.js:1
+msgid "squareCaretFill"
+msgstr ""
+
+#: build/editor.js:1
+msgid "circleChevron"
+msgstr ""
+
+#: build/editor.js:1
+msgid "play"
+msgstr ""
+
+#: build/editor.js:1
+msgid "forward"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Inside"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Outside"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Start(Top/Left)"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Center"
+msgstr ""
+
+#: build/editor.js:1
+msgid "End(Bottom/Right)"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Bullets"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Background"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Number"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Progressbar"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Fraction"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Top"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Right"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Left"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Manage Slides"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Background:"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Add Content"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Update Content"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Content may not be styled properly in editor. Please visit the front view."
+msgstr ""
+
+#: build/editor.js:1
+msgid "Content Color"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Content Background:"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Layout"
+msgstr ""
+
+#: build/editor.js:1
+#: build/editor.js:42
+msgid "Width"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Height"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Align"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Slides Per View"
+msgstr ""
+
+#: build/editor.js:1
+msgid "Space Between Slides (px)"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Common"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Language Direction"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Slide Direction"
+msgstr ""
+
+#: build/editor.js:6
+msgid "Centered Slides"
+msgstr ""
+
+#: build/editor.js:6
+msgid "Make active slide centered. Make sure have minimum slides per view"
+msgstr ""
+
+#: build/editor.js:6
+msgid "Initial Slide"
+msgstr ""
+
+#: build/editor.js:9
+msgid "Grab Cursor"
+msgstr ""
+
+#: build/editor.js:9
+msgid "Upgrade to Pro to unlock centered slides and grab cursor."
+msgstr ""
+
+#: build/editor.js:9
+msgid "Effects"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Effect"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Slides per view will 1 if the effect is 'fade, cube, flip, cards, or creative' effect."
+msgstr ""
+
+#: build/editor.js:12
+msgid "Cross Fade"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Main Shadow"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Main Shadow Offset (px)"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Main Shadow Scale"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Limit Rotation"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Limit edge slides rotation."
+msgstr ""
+
+#: build/editor.js:12
+msgid "Depth (px)"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Rotate (deg)"
+msgstr ""
+
+#: build/editor.js:12
+#: build/editor.js:18
+msgid "Scale"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Stretch (px)"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Effect Multiplier"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Rotate"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Rotate Angle (deg)"
+msgstr ""
+
+#: build/editor.js:12
+msgid "Offset Distance (deg)"
+msgstr ""
+
+#: build/editor.js:15
+msgid "Preset"
+msgstr ""
+
+#: build/editor.js:15
+msgid "Upgrade to Pro to unlock Cube, Flip, Coverflow, and Cards effects, plus creative presets."
+msgstr ""
+
+#: build/editor.js:15
+msgid "Slide Transition"
+msgstr ""
+
+#: build/editor.js:15
+msgid "Duration/Speed (ms)"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Timing Function"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Upgrade to Pro to unlock additional transition timing functions."
+msgstr ""
+
+#: build/editor.js:18
+msgid "Slide Shadows"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Translate X"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Translate Y"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Translate Z"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Rotate X"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Rotate Y"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Rotate Z"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Opacity"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Shadow"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Origin"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Mode"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Loops enables continuous loop mode."
+msgstr ""
+
+#: build/editor.js:18
+msgid "Rewind enable reverse slide navigation feature."
+msgstr ""
+
+#: build/editor.js:18
+msgid "Autoplay"
+msgstr ""
+
+#: build/editor.js:18
+#: build/editor.js:24
+#: build/editor.js:33
+#: build/editor.js:42
+#: build/editor.js:48
+#: build/editor.js:51
+msgid "Enable"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Autoplay will not work in backend/editor."
+msgstr ""
+
+#: build/editor.js:18
+msgid "Delay (ms)"
+msgstr ""
+
+#: build/editor.js:21
+msgid "Pause on Mouse Enter"
+msgstr ""
+
+#: build/editor.js:24
+msgid "Disable on Interaction"
+msgstr ""
+
+#: build/editor.js:24
+msgid "Autoplay will not be disabled after user interactions (swipes), it will be restarted every time after interaction"
+msgstr ""
+
+#: build/editor.js:24
+msgid "Reverse Direction"
+msgstr ""
+
+#: build/editor.js:24
+msgid "Stop on Last Slide"
+msgstr ""
+
+#: build/editor.js:24
+msgid "Autoplay will be stopped when it reaches last slide (has no effect in loop mode)"
+msgstr ""
+
+#: build/editor.js:24
+msgid "Upgrade to Pro to unlock pause on mouse enter and disable on interaction options."
+msgstr ""
+
+#: build/editor.js:24
+msgid "Navigation"
+msgstr ""
+
+#: build/editor.js:27
+#: build/editor.js:36
+msgid "Hide On Click"
+msgstr ""
+
+#: build/editor.js:27
+msgid "Toggle Navigation visibility after click on Slider Container. Will not work in backend/editor."
+msgstr ""
+
+#: build/editor.js:27
+msgid "Icon"
+msgstr ""
+
+#: build/editor.js:27
+msgid "Icon Size"
+msgstr ""
+
+#: build/editor.js:30
+msgid "Placement"
+msgstr ""
+
+#: build/editor.js:33
+#: build/editor.js:48
+msgid "Position"
+msgstr ""
+
+#: build/editor.js:33
+msgid "Upgrade to Pro to unlock hide on click, custom arrow icons, placement, and position options."
+msgstr ""
+
+#: build/editor.js:33
+msgid "Pagination"
+msgstr ""
+
+#: build/editor.js:36
+msgid "Toggle Pagination visibility after click on Slider Container. Will not work in backend/editor."
+msgstr ""
+
+#: build/editor.js:39
+msgid "Type"
+msgstr ""
+
+#: build/editor.js:39
+msgid "Clickable"
+msgstr ""
+
+#: build/editor.js:39
+msgid "Dynamic Bullets"
+msgstr ""
+
+#: build/editor.js:39
+msgid "Dynamic Main Bullets"
+msgstr ""
+
+#: build/editor.js:42
+msgid "Side"
+msgstr ""
+
+#: build/editor.js:42
+msgid "Radius"
+msgstr ""
+
+#: build/editor.js:42
+msgid "Gap"
+msgstr ""
+
+#: build/editor.js:42
+msgid "Background Color"
+msgstr ""
+
+#: build/editor.js:42
+msgid "Upgrade to Pro to unlock hide on click, background and number pagination types, dynamic main bullets, and side placement."
+msgstr ""
+
+#: build/editor.js:42
+msgid "Scrollbar"
+msgstr ""
+
+#: build/editor.js:42
+msgid "Draggable"
+msgstr ""
+
+#: build/editor.js:42
+msgid "Snap on Release"
+msgstr ""
+
+#: build/editor.js:42
+msgid "Snap slider position to slides when you release scrollbar"
+msgstr ""
+
+#: build/editor.js:45
+msgid "Hide after Interaction"
+msgstr ""
+
+#: build/editor.js:48
+msgid "Track Color"
+msgstr ""
+
+#: build/editor.js:48
+msgid "Thumb Color"
+msgstr ""
+
+#: build/editor.js:48
+msgid "Upgrade to Pro to unlock hide after interaction and scrollbar position options."
+msgstr ""
+
+#: build/editor.js:48
+msgid "Free Mode"
+msgstr ""
+
+#: build/editor.js:48
+msgid "Free Mode allows the slider to move freely without snapping to slides."
+msgstr ""
+
+#: build/editor.js:48
+msgid "Free Mode will not work in backend/editor."
+msgstr ""
+
+#: build/editor.js:48
+msgid "Sticky"
+msgstr ""
+
+#: build/editor.js:48
+msgid "Sticky enable snap to slides positions."
+msgstr ""
+
+#: build/editor.js:48
+msgid "Momentum"
+msgstr ""
+
+#: build/editor.js:48
+msgid "Enable to keep moving the slide for a while after you release it."
+msgstr ""
+
+#: build/editor.js:51
+msgid "Momentum Ratio"
+msgstr ""
+
+#: build/editor.js:51
+msgid "Upgrade to Pro to customize the free mode momentum ratio."
+msgstr ""
+
+#: build/editor.js:51
+msgid "Keyboard Control"
+msgstr ""
+
+#: build/editor.js:51
+msgid "Only in Viewport"
+msgstr ""
+
+#: build/editor.js:51
+msgid "Control when currently in viewport."
+msgstr ""
+
+#: build/editor.js:51
+msgid "Mousewheel Control"
+msgstr ""
+
+#: build/editor.js:51
+msgid "Force to Axis"
+msgstr ""
+
+#: build/editor.js:51
+msgid "Enable to force mousewheel swipes to axis. So in horizontal mode mousewheel will work only with horizontal mousewheel scrolling, and only with vertical scrolling in vertical mode."
+msgstr ""
+
+#: build/editor.js:54
+msgid "Invert scrolling"
+msgstr ""
+
+#: build/editor.js:54
+msgid "Invert scrolling direction."
+msgstr ""
+
+#: build/editor.js:54
+msgid "Release on Edges"
+msgstr ""
+
+#: build/editor.js:54
+msgid "Will release mousewheel event and allow page scrolling when swiper is on edge positions."
+msgstr ""
+
+#: build/editor.js:57
+msgid "Sensitivity"
+msgstr ""
+
+#: build/editor.js:57
+msgid "Upgrade to Pro to unlock invert scrolling, release on edges, and mousewheel sensitivity."
+msgstr ""
+
+#: build/editor.js:57
+msgid "Padding"
+msgstr ""
+
+#: build/editor.js:57
+msgid "Border Radius"
+msgstr ""
+
+#: build/editor.js:57
+msgid "Content"
+msgstr ""
+
+#: build/editor.js:57
+msgid "Max Width"
+msgstr ""
+
+#: build/editor.js:57
+msgid "Text Align"
+msgstr ""
+
+#: build/editor.js:57
+msgid "Horizontal Align"
+msgstr ""
+
+#: build/editor.js:57
+msgid "Vertical Align"
 msgstr ""
 
 #: build/block.json

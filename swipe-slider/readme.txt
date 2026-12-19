@@ -1,148 +1,73 @@
-=== Swipe Slider - Make dynamic slider with solid, gradient, or image background ===
+=== Swipe Slider - Responsive Gutenberg Carousel and Content Slider ===
 Contributors: pluginenvision, freemius
 Donate link: https://www.buymeacoffee.com/pluginenvision
-Tags: block, carousel, content slider, responsive slider, interactive slider
+Tags: block, gutenberg slider, carousel block, responsive slider, content slider
 Requires at least: 6.5
-Tested up to: 7.0
-Stable tag: 0.23
-Requires PHP: 7.2
+Tested up to: 7.2
+Stable tag: 0.24
+Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Swipe through beautiful sliders! Add images or text. Choose solid, gradient, or image backgrounds. Effortless & mobile-friendly!
+Create responsive image and content sliders in Gutenberg with per-slide backgrounds, multiple transition effects, autoplay, navigation, pagination, and touch controls.
 
 == Description ==
 
-### 🤝 [**See Demos**](https://pluginenvision.com/plugins/swipe-slider/) | [**Buy Now**](https://pluginenvision.com/plugins/swipe-slider/#plans) 🤝
+**Swipe Slider** adds a customizable slider block to the WordPress editor. Build each slide with nested block content, choose a color, gradient, or image background, then set how the slider behaves and responds to visitors.
 
-Transform your website with Swipe Slider, the all-in-one WordPress plugin for creating stunning & interactive sliders in minutes!
+Set the number of visible slides and spacing for desktop, tablet, and mobile. Configure transitions, autoplay, navigation, pagination, scrollbars, keyboard controls, and mousewheel interaction from the block settings.
 
-Effortlessly swipe through captivating images, or content. Swipe Slider empowers you to design & customize your sliders with ease.
+= Free features =
 
-Choose from solid, gradient, or image backgrounds to perfectly match your website's aesthetic. Insert any content you desire, such as text, buttons, forms, and more!
+* Build slides with Gutenberg content, including text, headings, buttons, and other blocks.
+* Solid-color, gradient, and image backgrounds for individual slides.
+* Responsive slides-per-view and spacing controls.
+* Horizontal or vertical direction and RTL/LTR language direction.
+* Slide, Fade, and Creative transition effects.
+* Looping, autoplay delay, reverse autoplay, and stop-at-last-slide options.
+* Navigation arrows, pagination styles, and draggable scrollbar.
+* Free mode with sticky and momentum options.
+* Keyboard, mousewheel, and accessibility settings.
+* Import available patterns and presets from the editor.
 
-Built for speed and mobile responsiveness, Swipe Slider ensures your website delivers a flawless user experience on any device.
+= Pro features =
 
-Boost engagement with interactive features and showcase your content in a visually compelling way.
+* Cube, Flip, Coverflow, and Cards effects, plus additional creative presets.
+* Centered slides and grab cursor.
+* More transition timing options.
+* Additional autoplay, navigation, pagination, scrollbar, free-mode, and mousewheel controls.
+* Premium patterns and presets.
 
-**Swipe Slider is the perfect solution for:**
+See [Swipe Slider demos and plans](https://pluginenvision.com/plugins/swipe-slider/).
 
-- **Photographers & artists**: Showcase your portfolio with stunning visuals.
-- **Bloggers & storytellers**: Captivate your audience with engaging content.
-- **Businesses & marketers**: Make a lasting impression with interactive sliders.
+== How to use ==
 
-Download Swipe Slider today and take your website to the next level!
-
-**🌟 Unlock More Flexibility! Use the [Blocks to Shortcode](https://pluginenvision.com/plugins/blocks-to-shortcode/) plugin to **convert any blocks into shortcodes** and embed them anywhere! 🚀**
-
-
-= Swipe Slider Features =
-👉 **Import Patterns/Presets**: Skip the manual design process and start with a stunning, pre-built slider.
-
-👉 **Responsive Design**: Adjust slider height, column count, and gaps for desktop, tablet, and mobile devices, ensuring a seamless user experience across all devices.
-
-👉 **Multi-Background Options**: Customize each slide with solid colors, gradients, or images to create visually appealing backgrounds.
-
-👉 **Unlimited Content**: Add text, headings, buttons, and more to your slides for engaging and informative content.
-
-👉 **Slide Direction**: Configure slide and language direction.
-
-👉 **Initial Slide**: Set the starting slide for your slider.
-
-👉 **Effects**: Choose from Slide, Fade, and Creative effects with customizable options.
-
-👉 **Transition**: Control slide transition speed and timing function for smooth animations.
-
-👉 **Looping**: Enable looping or rewinding of slides.
-
-👉 **Autoplay**: Set autoplay with delay, reverse direction, and stop on the last slide.
-
-👉 **Navigation**: Customize navigation buttons/icons with adjustable sizes.
-
-👉 **Pagination**: Configure pagination with bullets, progressbar, fraction, dynamic bullets, and customizable sizes, radius, gaps, and colors.
-
-👉 **Scrollbar**: Add a draggable scrollbar with snap-on release and customizable colors.
-
-👉 **Free Mode**: Enable Free Mode with Sticky and Momentum options.
-
-👉 **Keyboard Control**: Navigate the slider using keyboard arrow keys with viewport checks.
-
-👉 **Mousewheel Control**: Control the slider using the mousewheel with Force to Axis options.
-
-
-= Swipe Slider PRO Features =
-
-👉 **Money-Back Guarantee**: 14 days 100% satisfaction guarantee.
-
-👉 **Premium Patterns/Presets**: Unlock professionally crafted patterns designed for dynamic, high-impact presentations.
-
-👉 **Advanced Slider Effects**: Cube, Flip, Coverflow, and Cards for dynamic presentations.
-
-👉 **Transition**: More timing function for transition effect.
-
-👉 **Creative Effect Presets**: Unique slider effects to captivate users.
-
-👉 **Autoplay**: Pause on mouse enter and disable on interaction options.
-
-👉 **Navigation Customization**: Hide on click, arrow icons, placement, and position.
-
-👉 **Pagination Options**: Background or number type, hide on click, side options.
-
-👉 **Scrollbar Settings**: Hide after interaction, and adjustable position.
-
-👉 **Free Mode Control**: Customize momentum ratio for the Free Mode.
-
-👉 **Mousewheel Options**: Invert scrolling, Release on Edges, Sensitivity options.
-
-👉 **Centered Sliders**: Enhanced visual focus for active slide.
-
-👉 **Grab Cursor**: Improved user interaction to slide.
-
-**[Get the Pro Now](https://pluginenvision.com/plugins/swipe-slider/#plans)**
-
-
-= How to use Swipe Slide =
-- Begin by installing the **Swipe Slider** plugin.
-- Add the **Swipe Slider** from the **Widgets** block category within the Gutenberg Editor.
-- Customize block settings from the settings sidebar on the right.
-- Enjoy!
-
-* For installation assistance, click on the **Installation** tab.
-
-
-### Feedback
-
-#### Was this plugin useful to you? Or do you have any concerns? Have a feature request? [Send us your feedback](https://pluginenvision.com/support/ 'Send your feedback')
-
+1. In the block editor, add **Swipe Slider** from the Widgets category.
+2. Add, remove, or reorder slides and edit each slide's content.
+3. Set slide backgrounds, responsive layout, effects, and controls in the block settings.
 
 == Installation ==
 
-= From Gutenberg Editor: =
-1. Go to the Block/Gutenberg Editor.
-2. Search For **Swipe Slider** block.
-3. Click on the **Swipe Slider** to add the block.
-
-= Download & Upload: =
-1. Download the **Swipe Slider** plugin (*.zip file*).
-2. In your admin area, go to the **Plugins** menu and click on **Add New**.
-3. Click on **Upload Plugin** and choose the **`swipe-slider.zip`** file and click on **Install Now**.
-4. Activate the plugin.
-
+1. Upload the plugin files to the `/wp-content/plugins/swipe-slider` directory, or install the ZIP from **Plugins > Add New > Upload Plugin**.
+2. Activate the plugin through the **Plugins** menu.
+3. Open a page or post in the block editor and add **Swipe Slider**.
 
 == Frequently Asked Questions ==
 
-= How do I get started with this plugin? =
-It's simple! Just install the plugin and add the block to your Gutenberg Block Editor page.
+= Can I put Gutenberg blocks inside a slide? =
+Yes. Slide content supports nested blocks, so you can build each slide with text, buttons, and other editor blocks.
 
-= Is this plugin compatible with my current theme? =
-This plugin is compatible with the majority of themes. However, if you encounter any issues, please don't hesitate to get in touch with us. Our support team is here to assist you in resolving any compatibility concerns.
+= Can the slider show more than one slide at a time? =
+Yes. Set the slides-per-view value for desktop, tablet, and mobile.
 
-= How can I customize the appearance of the plugin? =
-After adding the block, you'll see the appearance of a right sidebar that allows you to customize the selected block.
+= Does Swipe Slider support touch screens? =
+Yes. The slider supports swipe interaction and responsive layouts.
 
-= Where can I get support for this plugin? =
-You can post your questions on the [support forum here](https://wordpress.org/support/plugin/swipe-slider).
+= Are all effects and presets included in the free version? =
+Some effects, advanced settings, and premium designs require a Pro license.
 
+= Where can I get support? =
+Visit the [Swipe Slider support forum](https://wordpress.org/support/plugin/swipe-slider/) or [Plugin Envision support](https://pluginenvision.com/support/).
 
 == Screenshots ==
 
@@ -151,6 +76,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 0.24 - 19th December 26 =
+* **New:** Explicit connection consent for the Design Library and integrated Freemius pricing in the Admin Dashboard.
+* **Update:** Swiper (v14.5.0), Freemius SDK (v2.13.5), minimum PHP 7.4 requirement, and WordPress 7.2 compatibility.
+* **Improve:** Admin Dashboard speed with local assets, plugin action links, and editor style synchronization.
+* **Fix:** AJAX capability checks, remote image import validation, and block rendering security.
 
 = 0.23 - 10th April 26 =
 * **New:** Admin Dashboard providing a centralized interface.
@@ -218,11 +149,55 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Initial Release.
 
 
-== External Resources ==
+== Third-Party Libraries ==
 
-= Demo Images =
-- https://i.ibb.co/xL9ZL30/nature-with-water-drop-1.jpg
-- https://i.ibb.co/KrDT86S/nature-with-water-drop-2.jpg
-- https://i.ibb.co/TwXDZT1/nature-with-water-drop-3.jpg
-- https://i.ibb.co/JtLPp1x/nature-with-water-drop-4.jpg
-- https://i.ibb.co/ZGLgwPJ/nature-with-water-drop-5.jpg
+
+= Swiper =
+* **Source:** [https://swiperjs.com/](https://swiperjs.com/)
+* **GitHub:** [https://github.com/nolimits4web/swiper](https://github.com/nolimits4web/swiper)
+* **License:** MIT – [https://github.com/nolimits4web/swiper/blob/master/LICENSE](https://github.com/nolimits4web/swiper/blob/master/LICENSE)
+* **Version:** 14.5.0.
+* **Purpose:** Renders the responsive, touch-enabled slider on the frontend. Swiper and its CSS are bundled into the plugin's local build assets; the plugin does not load Swiper from a CDN.
+
+= Immer =
+* **Source:** [Immer](https://github.com/immerjs/immer)
+* **License:** MIT – [License](https://github.com/immerjs/immer/blob/main/LICENSE)
+* **Version:** 11.2.14.
+* **Purpose:** Simplifies immutable updates to block editor state.
+
+= React Router DOM =
+* **Source:** [React Router](https://github.com/remix-run/react-router)
+* **License:** MIT – [License](https://github.com/remix-run/react-router/blob/main/LICENSE.md)
+* **Version:** 7.18.7.
+* **Purpose:** Provides routing for the plugin dashboard interface.
+
+= Plugin Envision Freemius Lite integration =
+* **Included in:** Free version only (local compatibility layer version 1.1.0, maintained by Plugin Envision).
+* **Purpose:** Provides the Free version's Freemius connection and opt-in flow, records the install/consent state, and reports activation status. It is separate from the official Freemius WordPress SDK bundled with the Pro version.
+
+== External Services ==
+
+= Design Library =
+The first time an administrator opens **Import Preset/Pattern/Demo**, it asks permission to connect to `demo.pluginenvision.com`. After permission is saved, opening the library requests slider template categories and listings. Requests include the plugin identifier, category, page number, and search text. When a design is imported, its content is sent to this site's WordPress AJAX handler. If the imported content references remote images, the site's server may request those image URLs and save the images to the Media Library. The administrator can disconnect the library from its window.
+
+* Service: [Plugin Envision Design Library](https://demo.pluginenvision.com/)
+
+= WordPress.org Plugins API =
+When an administrator opens the plugin dashboard Welcome page, the "Extend your Website" card sends a GET request to the WordPress.org Plugins API to list other plugins by Plugin Envision and loads their plugin icons from WordPress.org. No site content, license keys, or user account data are sent.
+
+* Service: [WordPress.org Plugins API](https://api.wordpress.org/)
+* Privacy: [WordPress.org Privacy Policy](https://wordpress.org/about/privacy/)
+
+= Sample slider images =
+The default slider content (`src/block.json`) and starter patterns (`src/patterns.json`) reference sample images hosted on `i.ibb.co`. A visitor's browser requests an image when a page displays a slide that uses it. Replacing those sample images removes the corresponding requests.
+
+* Service: [ImgBB image hosting](https://i.ibb.co/)
+
+= Freemius =
+
+The Free version uses Plugin Envision's bundled Freemius Lite integration, not the official Freemius WordPress SDK. If an administrator selects **Allow & Continue** in its opt-in screen, it sends the plugin identifier, slug, version, and SDK version; site URL and title; WordPress and PHP versions; site language; a site identifier; and the administrator's name and email to Freemius. The connection also enables diagnostic install reporting. A separate control in the opt-in screen governs whether the installed plugins and themes list is shared. Administrators can dismiss the connection prompt or change tracking from the Plugins page.
+
+
+* Service: [Freemius](https://freemius.com/)
+* Terms: [Freemius Terms of Service](https://freemius.com/terms/)
+* Privacy: [Freemius Privacy Policy](https://freemius.com/privacy/)

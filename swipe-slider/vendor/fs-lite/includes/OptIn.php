@@ -60,9 +60,9 @@ if ( ! trait_exists( __NAMESPACE__ . '\\OptIn' ) ) {
 				'connected_at'  => \time(),
 			);
 
-			// Standardize boolean checks from React (sends 'true'/'false' as strings)
-			$is_tracking_allowed  = ( '1' === $params['is_diagnostic_tracking_allowed'] || 'true' === $params['is_diagnostic_tracking_allowed'] || true === $params['is_diagnostic_tracking_allowed'] );
-			$is_marketing_allowed = ( '1' === $params['is_marketing_allowed'] || 'true' === $params['is_marketing_allowed'] || true === $params['is_marketing_allowed'] );
+			// Use filter_var() to correctly parse boolean values from React ('true'/'false' strings, 1/0, true/false).
+			$is_tracking_allowed  = \filter_var( $params['is_diagnostic_tracking_allowed'], FILTER_VALIDATE_BOOLEAN );
+			$is_marketing_allowed = \filter_var( $params['is_marketing_allowed'], FILTER_VALIDATE_BOOLEAN );
 
 			// Update global ID -> Slug map for cross-SDK compatibility
 			if ( ! isset( $accounts['id_slug_type_path_map'] ) ) {
@@ -114,13 +114,14 @@ if ( ! trait_exists( __NAMESPACE__ . '\\OptIn' ) ) {
 			
 			$is_plugin_page = false;
 			$screen			= \get_current_screen();
-			$is_standalone	= isset( $_GET['fs_connect'] );
+			$is_standalone	= ! empty( $_GET['fs_connect'] ) && '1' === \sanitize_key( $_GET['fs_connect'] );
 			
 			if ( $is_standalone ) {
 				$is_plugin_page = true;
 				\add_filter( 'admin_body_class', array( $this, 'add_standalone_body_class' ) );
 			} elseif ( $screen ) {
-				$page = $_GET['page'] ?? '';
+				// sanitize_key() trims, lowercases and strips non-alphanumeric chars; safe for slug comparison.
+				$page = isset( $_GET['page'] ) ? \sanitize_key( $_GET['page'] ) : '';
 				if ( $page === $this->slug || ( isset($this->params['menu']['slug']) && $page === $this->params['menu']['slug'] ) ) {
 					$is_plugin_page = true;
 				}
@@ -137,7 +138,8 @@ if ( ! trait_exists( __NAMESPACE__ . '\\OptIn' ) ) {
 			if ( $is_standalone ) {
 				\wp_deregister_script( 'wp-auth-check' );
 				include( ABSPATH . 'wp-admin/admin-footer.php' );
-				die();
+				// Use wp_die() instead of die() to allow WordPress shutdown hooks to run.
+				\wp_die();
 			}
 		}
 
@@ -187,7 +189,7 @@ if ( ! trait_exists( __NAMESPACE__ . '\\OptIn' ) ) {
 				),
 				'urls'          => array(
 					'return'  => $is_standalone ? $this->get_opt_in_url() : \admin_url( 'plugins.php' ),
-					'account' => \admin_url( 'admin.php?page=' . $this->slug . '-account' ),
+					'account' => \admin_url( 'admin.php?page=' . \sanitize_key( $this->slug ) . '-account' ),
 				),
 				'standalone'    => $is_standalone,
 				'ajax_url'      => \admin_url( 'admin-ajax.php' ),
@@ -212,7 +214,7 @@ if ( ! trait_exists( __NAMESPACE__ . '\\OptIn' ) ) {
 					if ( $this->is_anonymous() ) {
 						return;
 					}
-					$redirect_url = isset( $this->params['menu']['slug'] ) ? \admin_url( 'admin.php?page=' . $this->params['menu']['slug'] ) : ( $this->is_plugin() ? \admin_url( 'plugins.php' ) : '' );
+					$redirect_url = isset( $this->params['menu']['slug'] ) ? \admin_url( 'admin.php?page=' . \sanitize_key( $this->params['menu']['slug'] ) ) : ( $this->is_plugin() ? \admin_url( 'plugins.php' ) : '' );
 					if ( $redirect_url ) {
 						\wp_safe_redirect( \add_query_arg( 'fs_connect', '1', $redirect_url ) );
 						exit;

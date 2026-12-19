@@ -10,18 +10,30 @@ if ( ! function_exists( 'fs_lite_dynamic_init' ) ) {
 	}
 }
 
-require_once dirname( __FILE__ ) . '/includes/Persistence.php';
-require_once dirname( __FILE__ ) . '/includes/API.php';
-require_once dirname( __FILE__ ) . '/includes/Licensing.php';
-require_once dirname( __FILE__ ) . '/includes/OptIn.php';
-require_once dirname( __FILE__ ) . '/includes/Assets.php';
-
 if ( ! class_exists( 'PEVFSLite' ) ) {
+	require_once __DIR__ . '/includes/Persistence.php';
+	require_once __DIR__ . '/includes/API.php';
+	require_once __DIR__ . '/includes/Licensing.php';
+	require_once __DIR__ . '/includes/OptIn.php';
+	require_once __DIR__ . '/includes/Uninstall.php';
+	require_once __DIR__ . '/includes/Assets.php';
 	class PEVFSLite {
+		/** @var self[] Singleton instances keyed by plugin slug. */
 		private static $instances = array();
-		private $id, $public_key, $secret_key, $slug, $version, $type, $name, $params, $plugin_basename;
-		private $plugin_path, $plugin_url;
-		private $sdk_version = '1.0.0';
+
+		// Per-instance properties — typed declarations for PHP 8.x static analysis.
+		private $id;
+		private $public_key;
+		private $secret_key;
+		private $slug;
+		private $version;
+		private $type;
+		private $name;
+		private $params;
+		private $plugin_basename = '';
+		private $plugin_path;
+		private $plugin_url;
+		private $sdk_version = '1.1.0';
 
 		public static function instance( $module ) {
 			$slug = $module['slug'];
@@ -32,7 +44,7 @@ if ( ! class_exists( 'PEVFSLite' ) ) {
 		}
 
 		private function __construct( $module ) {
-			$this->plugin_path = \dirname( __FILE__ );
+			$this->plugin_path = __DIR__;
 			$this->plugin_url = \plugins_url( '', __FILE__ );
 
 			$this->params = $module;
@@ -52,11 +64,12 @@ if ( ! class_exists( 'PEVFSLite' ) ) {
 			$this->init();
 		}
 
-		use \PEVFSLite\Persistence, \PEVFSLite\API, \PEVFSLite\Licensing, \PEVFSLite\OptIn, \PEVFSLite\Assets;
+		use \PEVFSLite\Persistence, \PEVFSLite\API, \PEVFSLite\Licensing, \PEVFSLite\OptIn, \PEVFSLite\Uninstall, \PEVFSLite\Assets;
 
 		private function init() {
 			$this->init_persistence();
 			$this->init_optin();
+			$this->init_uninstall();
 			$this->init_assets();
 		}
 
@@ -74,7 +87,7 @@ if ( ! class_exists( 'PEVFSLite' ) ) {
 
 		public function set_basename( $is_premium, $file ) {
 			if ( $is_premium && ! $this->is_premium() ) {
-				if ( ! function_exists( 'deactivate_plugins' ) ) {
+				if ( ! \function_exists( 'deactivate_plugins' ) ) {
 					require_once ABSPATH . 'wp-admin/includes/plugin.php';
 				}
 				\deactivate_plugins( $this->plugin_basename );

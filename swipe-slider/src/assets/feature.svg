@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="ss-title ss-desc">
+  <title id="ss-title">Swipe Slider</title>
+  <desc id="ss-desc">A touch carousel: one large slide in front with the neighbouring slides peeking in from either side, round previous and next buttons, pagination indicators below, and a swipe gesture shown as a touch point being dragged to the left.</desc>
+
+  <!-- Plugin Envision — accent: coral pink #ffa28f. Indigo #1d0bbd reserved for the primary action only.
+       Coral measures 1.94:1 on white, so it is used as fills and state shapes; lines that must read
+       use the darker shade #b5726e (3.75:1) or #da8a7f (2.65:1) for secondary strokes. -->
+  <defs>
+    <filter id="ss-shadow-sm" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#080222" flood-opacity="0.08"/>
+    </filter>
+    <filter id="ss-shadow-md" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#6b424e" flood-opacity="0.14"/>
+    </filter>
+    <filter id="ss-shadow-lg" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="34" flood-color="#6b424e" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+
+  <!-- field: 10% coral tint -->
+  <rect width="1200" height="900" fill="#fff6f4"/>
+
+  <!-- ============ neighbouring slides, peeking in ============ -->
+  <g filter="url(#ss-shadow-sm)">
+    <rect x="150" y="180" width="430" height="360" rx="18" fill="#ffffff"/>
+    <rect x="620" y="180" width="430" height="360" rx="18" fill="#ffffff"/>
+  </g>
+  <rect x="174" y="204" width="382" height="210" rx="10" fill="#ffece9"/>
+  <rect x="644" y="204" width="382" height="210" rx="10" fill="#ffece9"/>
+  <g fill="#e3e3e7">
+    <rect x="174" y="440" width="200" height="12" rx="6"/>
+    <rect x="174" y="464" width="260" height="9" rx="4.5"/>
+    <rect x="880" y="440" width="140" height="12" rx="6"/>
+    <rect x="880" y="464" width="110" height="9" rx="4.5"/>
+  </g>
+  <g fill="none" stroke="#ebebee" stroke-width="2">
+    <rect x="150" y="180" width="430" height="360" rx="18"/>
+    <rect x="620" y="180" width="430" height="360" rx="18"/>
+  </g>
+
+  <!-- ============ the active slide ============ -->
+  <rect x="330" y="140" width="540" height="440" rx="20" fill="#ffffff" filter="url(#ss-shadow-lg)"/>
+
+  <!-- slide media -->
+  <rect x="354" y="164" width="492" height="252" rx="12" fill="#ffe5e0"/>
+  <circle cx="770" cy="212" r="28" fill="#ffffff"/>
+  <path d="M 366 412 L 468 336 L 552 388 L 660 306 L 834 412 Z" fill="#ffccc1"/>
+  <path d="M 366 412 L 452 358 L 538 412 Z" fill="#ffa28f"/>
+
+  <!-- slide copy -->
+  <rect x="354" y="444" width="280" height="16" rx="8" fill="#6b424e"/>
+  <rect x="354" y="474" width="380" height="10" rx="5" fill="#d8d8de"/>
+  <rect x="354" y="494" width="310" height="10" rx="5" fill="#d8d8de"/>
+
+  <!-- primary action — the only indigo in the image -->
+  <rect x="354" y="522" width="112" height="34" rx="17" fill="#1d0bbd"/>
+  <rect x="376" y="535" width="68" height="8" rx="4" fill="#ffffff"/>
+
+  <rect x="330" y="140" width="540" height="440" rx="20" fill="none" stroke="#ebebee" stroke-width="2"/>
+
+  <!-- ============ previous / next ============ -->
+  <circle cx="272" cy="360" r="36" fill="#ffffff" filter="url(#ss-shadow-md)"/>
+  <circle cx="272" cy="360" r="36" fill="none" stroke="#ffdad2" stroke-width="2"/>
+  <path d="M 280 346 L 264 360 L 280 374" fill="none" stroke="#b5726e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="928" cy="360" r="36" fill="#ffffff" filter="url(#ss-shadow-md)"/>
+  <circle cx="928" cy="360" r="36" fill="none" stroke="#ffdad2" stroke-width="2"/>
+  <path d="M 920 346 L 936 360 L 920 374" fill="none" stroke="#b5726e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ============ pagination: shape carries the state as well as colour ============ -->
+  <circle cx="528" cy="618" r="6" fill="#d8d8de"/>
+  <circle cx="556" cy="618" r="6" fill="#d8d8de"/>
+  <rect x="578" y="612" width="44" height="12" rx="6" fill="#ffa28f"/>
+  <circle cx="644" cy="618" r="6" fill="#d8d8de"/>
+  <circle cx="672" cy="618" r="6" fill="#d8d8de"/>
+
+  <!-- ============ the swipe ============ -->
+  <line x1="640" y1="694" x2="560" y2="694" stroke="#da8a7f" stroke-width="4" stroke-linecap="round"/>
+  <line x1="640" y1="738" x2="576" y2="738" stroke="#da8a7f" stroke-width="4" stroke-linecap="round"/>
+  <line x1="486" y1="716" x2="658" y2="716" stroke="#b5726e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 486 702 L 470 716 L 486 730" fill="none" stroke="#b5726e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="696" cy="716" r="34" fill="none" stroke="#ffa28f" stroke-width="3"/>
+  <circle cx="696" cy="716" r="22" fill="none" stroke="#b5726e" stroke-width="3.5"/>
+  <circle cx="696" cy="716" r="11" fill="#6b424e"/>
+</svg>

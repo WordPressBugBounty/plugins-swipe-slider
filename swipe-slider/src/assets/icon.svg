@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="ssl-title ssl-desc">
+  <title id="ssl-title">Swipe Slider</title>
+  <desc id="ssl-desc">A square logo: a row of slides advancing one position at a time behind the rounded edge of the tile, with the neighbouring slides peeking in and pagination below.</desc>
+
+  <!-- Plugin Envision — Swipe Slider. Accent: coral pink #ffa28f.
+       Tile #fff2ef = color-mix(in srgb, #ffa28f 14%, #fff). Keyline #ffbeb1 = 70% tint.
+       Coral is the lightest accent in the set — 1.77:1 on its own tile — so it is used only as
+       mass (the media area, the active pill) while #905a5e = color-mix(in srgb, #ffa28f 55%, #080222)
+       carries anything that has to stay crisp, at 5.0:1.
+
+       The loop is seamless rather than reversed: the strip holds, slides exactly one card pitch
+       (136 = 120 wide + 16 gap), then holds again. Because the cards are identical and spaced at
+       that pitch, the end state is pixel-identical to the start, so restarting is invisible.
+       That is also why the cards must not differ from one another.
+
+       All names are prefixed ssl- because CSS inside an inlined SVG is not scoped. -->
+  <style>
+    .ssl-strip { animation: ssl-slide 4.4s cubic-bezier(.5,0,.2,1) infinite; }
+
+    @keyframes ssl-slide {
+      0%,  34% { transform: translateX(0); }
+      84%,100% { transform: translateX(-136px); }
+    }
+
+    /* Reduced motion rests on the natural state: one slide centred, two peeking. */
+    @media (prefers-reduced-motion: reduce) {
+      .ssl-strip { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="ssl-clip">
+      <rect width="256" height="256" rx="56"/>
+    </clipPath>
+  </defs>
+
+  <!-- tile -->
+  <rect width="256" height="256" rx="56" fill="#fff2ef"/>
+
+  <!-- the strip. Four identical cards at x = -68, 68, 204, 340; after sliding one pitch the
+       arrangement repeats, which is what makes the loop close cleanly. -->
+  <g clip-path="url(#ssl-clip)">
+    <g class="ssl-strip">
+      <g transform="translate(-68 0)">
+        <rect x="0" y="58" width="120" height="104" rx="16" fill="#ffffff" stroke="#ffdad2" stroke-width="3"/>
+        <rect x="14" y="72" width="92" height="44" rx="10" fill="#ffa28f"/>
+        <rect x="14" y="128" width="68" height="9" rx="4.5" fill="#905a5e"/>
+        <rect x="14" y="143" width="46" height="9" rx="4.5" fill="#d8d8de"/>
+      </g>
+      <g transform="translate(68 0)">
+        <rect x="0" y="58" width="120" height="104" rx="16" fill="#ffffff" stroke="#ffdad2" stroke-width="3"/>
+        <rect x="14" y="72" width="92" height="44" rx="10" fill="#ffa28f"/>
+        <rect x="14" y="128" width="68" height="9" rx="4.5" fill="#905a5e"/>
+        <rect x="14" y="143" width="46" height="9" rx="4.5" fill="#d8d8de"/>
+      </g>
+      <g transform="translate(204 0)">
+        <rect x="0" y="58" width="120" height="104" rx="16" fill="#ffffff" stroke="#ffdad2" stroke-width="3"/>
+        <rect x="14" y="72" width="92" height="44" rx="10" fill="#ffa28f"/>
+        <rect x="14" y="128" width="68" height="9" rx="4.5" fill="#905a5e"/>
+        <rect x="14" y="143" width="46" height="9" rx="4.5" fill="#d8d8de"/>
+      </g>
+      <g transform="translate(340 0)">
+        <rect x="0" y="58" width="120" height="104" rx="16" fill="#ffffff" stroke="#ffdad2" stroke-width="3"/>
+        <rect x="14" y="72" width="92" height="44" rx="10" fill="#ffa28f"/>
+        <rect x="14" y="128" width="68" height="9" rx="4.5" fill="#905a5e"/>
+        <rect x="14" y="143" width="46" height="9" rx="4.5" fill="#d8d8de"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- pagination: the active slide is always the centred one, so the indicator stays put.
+       State is carried by shape as well as colour, since coral alone is too light to rely on. -->
+  <circle cx="78" cy="192" r="6" fill="#d8d8de"/>
+  <circle cx="102" cy="192" r="6" fill="#d8d8de"/>
+  <rect x="118" y="186" width="20" height="12" rx="6" fill="#ffa28f"/>
+  <circle cx="154" cy="192" r="6" fill="#d8d8de"/>
+  <circle cx="178" cy="192" r="6" fill="#d8d8de"/>
+
+  <!-- keyline last so it stays crisp over the clipped strip -->
+  <rect x="2" y="2" width="252" height="252" rx="54" fill="none" stroke="#ffbeb1" stroke-width="4"/>
+</svg>

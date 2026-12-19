@@ -1,9 +1,12 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 $id = wp_unique_id( 'evssSlider-' );
 $newAttr = $attributes ?? [];
-extract( $newAttr );
+$evss_slides = $newAttr['slides'] ?? [];
+$evss_align = $newAttr['align'] ?? '';
 
-foreach ( $slides as $index => $slide ) {
+foreach ( $evss_slides as $index => $slide ) {
 	$newAttr['slides'][$index]['content'] = '';
 }
 
@@ -100,7 +103,7 @@ if( !function_exists( 'evssAllowedHTML' ) ) {
 }
 ?>
 <div
-	<?php echo get_block_wrapper_attributes( [ 'class' => "align$align" ] ); ?>
+	<?php echo get_block_wrapper_attributes( [ 'class' => "align$evss_align" ] ); ?>
 	id='<?php echo esc_attr( $id ); ?>'
 	data-attributes='<?php echo esc_attr( wp_json_encode( $newAttr ) ); ?>'
 >

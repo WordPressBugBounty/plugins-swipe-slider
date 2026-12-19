@@ -70,9 +70,9 @@ if ( ! trait_exists( __NAMESPACE__ . '\\Licensing' ) ) {
 			$id = $accounts['unique_id'] ?? null;
 			
 			if ( ! $id ) {
-				$key = \home_url();
-				$secret = \defined( 'SECURE_AUTH_KEY' ) ? SECURE_AUTH_KEY : 'fs_lite_secret';
-				$id = \md5( $key . $secret );
+				// Use wp_generate_uuid4() for a cryptographically unpredictable unique ID.
+				// Avoids the predictable md5(url+secret) pattern when SECURE_AUTH_KEY is absent.
+				$id = \function_exists( 'wp_generate_uuid4' ) ? \wp_generate_uuid4() : \wp_hash( \home_url() . \microtime() . \mt_rand() );
 				$accounts['unique_id'] = $id;
 				$this->save_accounts( $accounts );
 			}

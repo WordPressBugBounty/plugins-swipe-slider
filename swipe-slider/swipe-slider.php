@@ -3,9 +3,9 @@
  * Plugin Name:			Swipe Slider
  * Plugin URI:			https://pluginenvision.com/plugins/swipe-slider
  * Description:			Make dynamic slider with solid, gradient, or image background.
- * Version:				0.23
+ * Version:				0.24
  * Requires at least:	6.5
- * Requires PHP:		7.2
+ * Requires PHP:		7.4
  * Author:				Plugin Envision
  * Author URI:			https://pluginenvision.com
  * License:				GPLv3 or later
@@ -19,10 +19,11 @@ if( !defined( 'ABSPATH' ) ) { exit; }
 if( function_exists( 'evss_fs' ) ) {
 	evss_fs()->set_basename( false, __FILE__ );
 }else {
-	define( 'EVSS_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '0.19' );
+	define( 'EVSS_VERSION', defined( 'WP_DEBUG' ) && WP_DEBUG ? time() : '0.24' );
 	define( 'EVSS_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'EVSS_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'EVSS_HAS_FS', file_exists( EVSS_DIR_PATH . 'vendor/freemius/start.php' ) );
+	define( 'EVSS_IS_FR', ! EVSS_HAS_FS );
 
 	if( EVSS_HAS_FS ) {
 		require_once EVSS_DIR_PATH . 'includes/fs-config.php';
@@ -39,6 +40,7 @@ if( function_exists( 'evss_fs' ) ) {
 	}
 
 	include_once 'includes/Admin/Submenu.php';
+	require_once 'includes/class-options.php';
 	require_once 'includes/DesignLibrary/DesignLibrary.php';
 
 	if( !class_exists( 'EVSSPlugin' ) ) {
@@ -46,8 +48,36 @@ if( function_exists( 'evss_fs' ) ) {
 			public function __construct() {
 				add_action( 'init', [ $this, 'onInit' ] );
 				add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [$this, 'pluginActionLinks'] );
-				add_action( 'wp_ajax_evssWusulDekho', [$this, 'evssWusulDekho'] );
-				add_action( 'wp_ajax_nopriv_evssWusulDekho', [$this, 'evssWusulDekho'] );
+				add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueBlockEditorAssets' ] );
+				add_action( 'rest_api_init', [ $this, 'registerRestRoutes' ] );
+
+				if ( EVSS_HAS_FS && function_exists( 'evss_fs' ) ) {
+					evss_fs()->add_action( 'after_uninstall', [ '\\EVSS\\Options', 'on_uninstall' ] );
+				} else {
+					register_uninstall_hook( __FILE__, [ '\\EVSS\\Options', 'on_uninstall' ] );
+				}
+			}
+
+			public function registerRestRoutes() {
+				register_rest_route( 'swipe-slider/v1', '/settings', [
+					[
+						'methods'             => 'GET',
+						'callback'            => [ '\\EVSS\\Options', 'get_settings' ],
+						'permission_callback' => function() { return current_user_can( 'manage_options' ); },
+					],
+					[
+						'methods'             => 'POST',
+						'callback'            => [ $this, 'saveSettings' ],
+						'permission_callback' => function() { return current_user_can( 'manage_options' ); },
+					],
+				] );
+			}
+
+			public function saveSettings( $request ) {
+				$params   = $request->get_json_params();
+				$payload  = is_array( $params ) ? $params : $request->get_params();
+				$settings = \EVSS\Options::save_settings( is_array( $payload ) ? $payload : [] );
+				return rest_ensure_response( [ 'success' => true, 'settings' => $settings ] );
 			}
 
 			function onInit() {
@@ -55,23 +85,21 @@ if( function_exists( 'evss_fs' ) ) {
 			}
 
 			function pluginActionLinks ( $links ) {
-				$acLinks = [];
+				$dashboard_link = '<a href="' . esc_url( admin_url( 'tools.php?page=swipe-slider' ) ) . '">' . esc_html__( 'Dashboard', 'swipe-slider' ) . '</a>';
+				array_unshift( $links, $dashboard_link );
 
-				if( !evssWusul() ) {
-					$acLinks[] = "<a href='https://pluginenvision.com/plugins/swipe-slider/#plans' target='_blank' style='font-size: 1.1em; font-weight: bold; color: #1d0bbd; text-shadow: 1px 1px 1px #eee;'>Get Pro</a>";
+				if ( ! evssWusul() ) {
+					$links[] = '<a href="' . esc_url( admin_url( 'tools.php?page=swipe-slider#/pricing' ) ) . '" style="font-weight: bold; color: #1d0bbd;">' . esc_html__( 'Get Pro', 'swipe-slider' ) . '</a>';
 				}
 
-				return array_merge( $links, $acLinks );
+				return $links;
 			}
+			function enqueueBlockEditorAssets() {
+				$library_connected = class_exists( '\\EVSS\\DesignLibrary\\DesignLibrary' ) && \EVSS\DesignLibrary\DesignLibrary::isConnected();
+				$inline = "const evssIsFr = " . wp_json_encode( EVSS_IS_FR ) . "; const evssWusul = " . wp_json_encode( evssWusul() ) . "; const evssPricingUrl = '" . esc_url_raw( admin_url( 'tools.php?page=swipe-slider#/pricing' ) ) . "'; const evssLibraryConnected = " . wp_json_encode( $library_connected ) . ";";
+				wp_add_inline_script( 'evb-slider-editor-script', $inline, 'before' );
 
-			function evssWusulDekho() {
-				$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) ?? null;
-
-				if( !wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-					wp_send_json_error( 'Invalid Request' );
-				}
-
-				wp_send_json_success( [ 'wusul' => evssWusul() ] );
+				wp_set_script_translations( 'evb-slider-editor-script', 'swipe-slider', EVSS_DIR_PATH . 'languages' );
 			}
 		}
 		new EVSSPlugin();
