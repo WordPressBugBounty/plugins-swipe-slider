@@ -1,8 +1,8 @@
 import { withSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
-import { Disabled, PanelBody, PanelRow, RangeControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { Disabled, PanelBody, PanelRow, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { ButtonGroup, DeviceControl, Label } from '../../../../../../pev-tools/Components';
+import { ButtonGroup, DeviceControl, DeviceRangeControl, Label } from '../../../../../../pev-tools/Components';
 import { emUnit, perUnit, pxUnit, vhUnit, aligns } from '../../../../../../pev-tools/helper/options';
 
 import { shouldSingleSlide } from '../../../../helper/functions';
@@ -41,18 +41,12 @@ const Layout = (props) => {
 
 
 		<Disabled className={isSingleSlide ? 'pevDisabled' : ''} isDisabled={isSingleSlide}>
-			<RangeControl className='mt20' label={<>
-				{__('Slides Per View', 'swipe-slider')}
-				<DeviceControl className='ml5' />
-			</>} value={breakpoints[breakOpt].slidesPerView} onChange={val => updateObject('options', { ...breakpoints[breakOpt], slidesPerView: val }, 'breakpoints', breakOpt)} min={1} max={10} />
+			<DeviceRangeControl className='mt20' label={__('Slides Per View', 'swipe-slider')} value={breakpoints[breakOpt].slidesPerView} onChange={val => updateObject('options', { ...breakpoints[breakOpt], slidesPerView: val }, 'breakpoints', breakOpt)} min={1} max={10} />
 		</Disabled>
 
 
 		<Disabled className={isSingleSlide ? 'pevDisabled' : ''} isDisabled={isSingleSlide}>
-			<RangeControl className='mt20' label={<>
-				{__('Space Between Slides (px)', 'swipe-slider')}
-				<DeviceControl className='ml5' />
-			</>} value={breakpoints[breakOpt].spaceBetween} onChange={val => updateObject('options', { ...breakpoints[breakOpt], spaceBetween: val }, 'breakpoints', breakOpt)} min={0} max={100} />
+			<DeviceRangeControl className='mt20' label={__('Space Between Slides (px)', 'swipe-slider')} value={breakpoints[breakOpt].spaceBetween} onChange={val => updateObject('options', { ...breakpoints[breakOpt], spaceBetween: val }, 'breakpoints', breakOpt)} min={0} max={100} />
 		</Disabled>
 	</PanelBody>
 }

@@ -11,10 +11,6 @@
 	.evssSlider {
 		// display: inline-block;
 		overflow: hidden;
-
-		&.cardsEffect {
-			overflow: visible;
-		}
 	}
 
 	.swiper {
@@ -90,7 +86,12 @@
 			}
 		}
 
+		.swiper-scrollbar {
+			display: block;
+		}
+
 		.swiper-navigation {
+			display: block;
 			position: absolute;
 			z-index: 3;
 			background: transparent;
@@ -107,6 +108,54 @@
 				border: none;
 				box-shadow: none;
 				outline: 0;
+			}
+		}
+
+		.evssPause {
+			position: absolute;
+			bottom: 10px;
+			inset-inline-end: 10px;
+			z-index: 4;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 32px;
+			height: 32px;
+			min-width: 0;
+			margin: 0;
+			padding: 0;
+			border: 1px solid #fff;
+			border-radius: 50%;
+			background: rgba(0, 0, 0, 0.75);
+			color: #fff;
+			cursor: pointer;
+
+			&[hidden] {
+				display: none;
+			}
+
+			&:hover {
+				background: #000;
+			}
+
+			&:focus-visible {
+				outline: 2px solid #fff;
+				outline-offset: 2px;
+				box-shadow: 0 0 0 6px #000;
+			}
+
+			svg {
+				width: 20px;
+				height: 20px;
+			}
+
+			.playIcon,
+			&.isPaused .pauseIcon {
+				display: none;
+			}
+
+			&.isPaused .playIcon {
+				display: block;
 			}
 		}
 
@@ -136,17 +185,6 @@
 
 			.swiper-pagination-bullet {
 				margin: 0;
-
-				&.background,
-				&.number {
-					opacity: 0.7;
-				}
-
-				&.number {
-					display: flex;
-					align-items: center;
-					justify-content: center;
-				}
 
 				&.swiper-pagination-bullet-active {
 					opacity: 1;
@@ -329,6 +367,49 @@
 					}
 				}
 			}
+
+			// Right to left: the next slide comes from the left, so the arrows change sides
+			&.swiper-rtl .swiper-navigation {
+
+				&.prevNav {
+					left: auto;
+					right: 5px;
+
+					&.nav-outside {
+						right: -5px;
+						transform: translateX(100%);
+					}
+
+					svg {
+						transform: none;
+					}
+				}
+
+				&.nextNav {
+					right: auto;
+					left: 5px;
+
+					&.nav-outside {
+						left: -5px;
+						transform: translateX(-100%);
+					}
+
+					svg {
+						transform: rotate(180deg);
+					}
+				}
+
+				&.navOn-center {
+
+					&.prevNav.nav-outside {
+						transform: translate(100%, -50%);
+					}
+
+					&.nextNav.nav-outside {
+						transform: translate(-100%, -50%);
+					}
+				}
+			}
 		}
 
 		&.swiper-vertical {
@@ -398,3 +479,26 @@
 		}
 	}
 }
+
+/*! <fs_premium_only> */
+.wp-block-evb-slider {
+
+	.evssSlider.cardsEffect {
+		overflow: visible;
+	}
+
+	.swiper .swiper-pagination .swiper-pagination-bullet {
+
+		&.background:not(.swiper-pagination-bullet-active),
+		&.number:not(.swiper-pagination-bullet-active) {
+			opacity: 0.7;
+		}
+
+		&.number {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+	}
+}
+/*! </fs_premium_only> */

@@ -4,7 +4,7 @@
 	"name": "evb/slider",
 	"title": "Swipe Slider",
 	"description": "Make dynamic slider",
-	"version": "0.24",
+	"version": "0.25",
 	"category": "widgets",
 	"keywords": [
 		"carousel",
@@ -29,7 +29,7 @@
 			"type": "array",
 			"default": [
 				{
-					"background": "background: url(https://i.ibb.co/xL9ZL30/nature-with-water-drop-1.jpg) center center / cover no-repeat;",
+					"background": "background: url({slidesUrl}/nature-1-leaf-drop.svg) center center / cover no-repeat;",
 					"content": "",
 					"contentStyle": {
 						"color": "",
@@ -37,7 +37,7 @@
 					}
 				},
 				{
-					"background": "background: url(https://i.ibb.co/KrDT86S/nature-with-water-drop-2.jpg) center center / cover no-repeat;",
+					"background": "background: url({slidesUrl}/nature-2-grass-dew.svg) center center / cover no-repeat;",
 					"content": "",
 					"contentStyle": {
 						"color": "",
@@ -45,7 +45,7 @@
 					}
 				},
 				{
-					"background": "background: url(https://i.ibb.co/TwXDZT1/nature-with-water-drop-3.jpg) center center / cover no-repeat;",
+					"background": "background: url({slidesUrl}/nature-3-leaf-veins.svg) center center / cover no-repeat;",
 					"content": "",
 					"contentStyle": {
 						"color": "",
@@ -53,7 +53,7 @@
 					}
 				},
 				{
-					"background": "background: url(https://i.ibb.co/JtLPp1x/nature-with-water-drop-4.jpg) center center / cover no-repeat;",
+					"background": "background: url({slidesUrl}/nature-4-stem-drops.svg) center center / cover no-repeat;",
 					"content": "",
 					"contentStyle": {
 						"color": "",
@@ -61,7 +61,7 @@
 					}
 				},
 				{
-					"background": "background: url(https://i.ibb.co/ZGLgwPJ/nature-with-water-drop-5.jpg) center center / cover no-repeat;",
+					"background": "background: url({slidesUrl}/nature-5-soft-leaf.svg) center center / cover no-repeat;",
 					"content": "",
 					"contentStyle": {
 						"color": "",
@@ -192,7 +192,8 @@
 					"pauseOnMouseEnter": false,
 					"disableOnInteraction": true,
 					"reverseDirection": false,
-					"stopOnLastSlide": false
+					"stopOnLastSlide": false,
+					"pauseButton": true
 				},
 				"navigation": {
 					"enabled": true,
@@ -308,10 +309,7 @@
 		"wp-api-request"
 	],
 	"editorStyle": "file:./editor.css",
-	"style": "file:./view.css",
+	"style": "file:./frontend.css",
 	"render": "file:./render.php",
-	"viewScript": [
-		"file:./view.js",
-		"wp-util"
-	]
+	"viewScript": "file:./frontend.js"
 }

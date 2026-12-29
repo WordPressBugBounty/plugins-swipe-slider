@@ -8,281 +8,317 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! trait_exists( __NAMESPACE__ . '\\OptIn' ) ) {
 	trait OptIn {
 		public function init_optin() {
-			\add_action( 'admin_notices', array( $this, 'maybe_display_optin_notice' ) );
 			\add_action( 'wp_ajax_fs_connect_' . $this->id, array( $this, 'ajax_connect' ) );
 			\add_action( 'wp_ajax_fs_dismiss_' . $this->id, array( $this, 'ajax_dismiss' ) );
-			\add_action( 'wp_ajax_fs_toggle_tracking_' . $this->id, array( $this, 'ajax_toggle_tracking' ) );
-			\add_action( 'admin_footer', array( $this, 'render_optin_popup' ) );
-			\add_action( 'admin_init', array( $this, 'add_tracking_links' ) );
+			\add_action( 'wp_ajax_fs_toggle_permission_' . $this->id, array( $this, 'ajax_toggle_permission' ) );
+			\add_action( 'admin_menu', array( $this, 'maybe_replace_plugin_page' ), PHP_INT_MAX );
+			\add_action( 'admin_notices', array( $this, 'render_pending_notice' ) );
+			\add_action( 'admin_footer', array( $this, 'render_opt_out_dialog' ) );
+			\add_action( 'admin_init', array( $this, 'maybe_complete_pending_activation' ) );
 			\add_action( 'admin_init', array( $this, 'maybe_redirect_after_activation' ) );
+			\add_action( 'admin_init', array( $this, 'maybe_sync_environment' ) );
+		}
+
+		private function check_ajax_request( $action ) {
+			\check_ajax_referer( $action . '_' . $this->id, 'security' );
+			if ( ! \current_user_can( 'manage_options' ) ) {
+				\wp_send_json_error( \__( 'Permission denied.', 'pev-fs-lite' ) );
+			}
 		}
 
 		public function ajax_connect() {
-			\check_ajax_referer( 'fs_connect_' . $this->id, 'security' );
+			$this->check_ajax_request( 'fs_connect' );
 
-			if ( ! \current_user_can( 'manage_options' ) ) {
-				\wp_send_json_error( 'Permission denied.' );
+			$token    = \wp_generate_password( 32, false );
+			$response = $this->call_service_api( array(
+				// Freemius sends the user back here from the confirmation email, if it needs one.
+				'return_url' => \add_query_arg( array(
+					'fs_action' => $this->slug . '_activate_new',
+					'fs_token'  => $token,
+				), $this->get_page_url() ),
+			) );
+
+			// Save nothing on failure, so the user can try again or skip.
+			if ( \is_wp_error( $response ) ) {
+				/* translators: %s: error details. */
+				\wp_send_json_error( \sprintf( \__( 'Could not connect to Freemius. Please try again or skip for now. (%s)', 'pev-fs-lite' ), $response->get_error_message() ) );
 			}
 
-			$current_user = \wp_get_current_user();
-			
-			$params = array(
-				'user_email'                     => isset( $_POST['user_email'] ) ? \sanitize_email( $_POST['user_email'] ) : $current_user->user_email,
-				'user_firstname'                 => isset( $_POST['user_firstname'] ) ? \sanitize_text_field( $_POST['user_firstname'] ) : $current_user->first_name,
-				'user_lastname'                  => isset( $_POST['user_lastname'] ) ? \sanitize_text_field( $_POST['user_lastname'] ) : $current_user->last_name,
-				'is_marketing_allowed'           => isset( $_POST['is_marketing_allowed'] ) ? \sanitize_text_field( $_POST['is_marketing_allowed'] ) : '1',
-				'is_diagnostic_tracking_allowed' => isset( $_POST['is_diagnostic_tracking_allowed'] ) ? \sanitize_text_field( $_POST['is_diagnostic_tracking_allowed'] ) : '1',
-			);
+			// The email already has a Freemius account, so its owner must confirm the opt-in by email.
+			if ( ! empty( $response['pending_activation'] ) ) {
+				$email = isset( $response['email'] ) && \is_string( $response['email'] ) ? \sanitize_email( $response['email'] ) : '';
+				$this->set_plugin_data( 'pending_activation', array(
+					'email' => $email ? $email : \wp_get_current_user()->user_email,
+					'token' => $token,
+				) );
+				\wp_send_json_success( array( 'redirect' => $this->get_page_url() ) );
+			}
 
-			$response_data = $this->call_service_api( $params );
+			if ( ! empty( $response['error'] ) || ! $this->save_install( $response ) ) {
+				$message = $response['error']['message'] ?? '';
+				\wp_send_json_error( \is_string( $message ) && '' !== $message ? $message : \__( 'Freemius returned an unexpected response. Please try again or skip for now.', 'pev-fs-lite' ) );
+			}
 
-			if ( ! empty( $response_data['id'] ) ) {
-				$install_id = $response_data['id'];
-				$user_id    = $response_data['user_id'];
-			} else {
-				$install_id = 'pending_' . \time();
-				$user_id    = 'pending';
+			$this->set_plugin_data( 'synced_environment', $this->get_environment() );
+			\wp_send_json_success( array( 'redirect' => $this->get_page_url() ) );
+		}
+
+		/**
+		 * Save the user and install returned by Freemius after an opt-in.
+		 *
+		 * @return bool False when the ids or keys are missing or malformed.
+		 */
+		private function save_install( $data ) {
+			$install = array();
+			foreach ( array(
+				'id'              => 'install_id',
+				'public_key'      => 'install_public_key',
+				'secret_key'      => 'install_secret_key',
+				'user_id'         => 'user_id',
+				'user_public_key' => 'user_public_key',
+				'user_secret_key' => 'user_secret_key',
+			) as $key => $field ) {
+				$value = isset( $data[ $field ] ) && \is_scalar( $data[ $field ] ) ? (string) $data[ $field ] : '';
+				if ( ! \preg_match( '_id' === \substr( $field, -3 ) ? '/^\d+$/D' : '/^[\x21-\x7E]+$/D', $value ) ) {
+					return false;
+				}
+				$install[ $key ] = $value;
 			}
 
 			$accounts = $this->get_accounts();
-			$install_key = ( 'plugin' === $this->type ) ? 'plugins' : 'themes';
-			if ( ! isset( $accounts[ $install_key ] ) ) {
-				$accounts[ $install_key ] = array();
-			}
-
-			$accounts[ $install_key ][ $this->slug ] = array(
-				'id'            => $install_id,
-				'user_id'       => $user_id,
-				'public_key'    => $this->public_key,
-				'slug'          => $this->slug,
-				'version'       => $this->get_plugin_data( 'plugin_version', $this->version ),
-				'is_connected'  => true,
-				'connected_at'  => \time(),
-			);
-
-			// Use filter_var() to correctly parse boolean values from React ('true'/'false' strings, 1/0, true/false).
-			$is_tracking_allowed  = \filter_var( $params['is_diagnostic_tracking_allowed'], FILTER_VALIDATE_BOOLEAN );
-			$is_marketing_allowed = \filter_var( $params['is_marketing_allowed'], FILTER_VALIDATE_BOOLEAN );
-
-			// Update global ID -> Slug map for cross-SDK compatibility
-			if ( ! isset( $accounts['id_slug_type_path_map'] ) ) {
-				$accounts['id_slug_type_path_map'] = array();
-			}
+			$accounts[ $this->is_theme() ? 'themes' : 'plugins' ][ $this->slug ] = \array_merge( $install, array(
+				'slug'         => $this->slug,
+				'version'      => $this->get_version(),
+				'is_connected' => true,
+				'connected_at' => \time(),
+			) );
 			$accounts['id_slug_type_path_map'][ $this->id ] = array(
 				'slug' => $this->slug,
 				'type' => $this->type,
 				'path' => $this->plugin_basename,
 			);
 
-			// Ensure unique_id is at root if not already set
-			if ( empty( $accounts['unique_id'] ) ) {
-				$accounts['unique_id'] = $this->get_anonymous_id();
-			}
-
-			// Batch update plugin_data to avoid racing conditions
-			if ( ! isset( $accounts['plugin_data'] ) ) {
-				$accounts['plugin_data'] = array();
-			}
-			if ( ! isset( $accounts['plugin_data'][ $this->slug ] ) ) {
-				$accounts['plugin_data'][ $this->slug ] = array();
-			}
-			
-			$accounts['plugin_data'][ $this->slug ]['is_tracking_allowed']  = $is_tracking_allowed;
-			$accounts['plugin_data'][ $this->slug ]['is_marketing_allowed'] = $is_marketing_allowed;
-			$accounts['plugin_data'][ $this->slug ]['id']                   = $install_id;
-			$accounts['plugin_data'][ $this->slug ]['user_id']              = $user_id;
-			$accounts['plugin_data'][ $this->slug ]['is_anonymous']         = false;
+			$data = $accounts['plugin_data'][ $this->slug ] ?? array();
+			unset( $data['pending_activation'] );
+			$accounts['plugin_data'][ $this->slug ] = \array_merge( $data, array(
+				'is_tracking_allowed'      => true,
+				'is_communication_allowed' => true,
+				'is_anonymous'             => false,
+			) );
 
 			$this->save_accounts( $accounts );
+			return true;
+		}
 
-			\wp_send_json_success();
+		/**
+		 * The user clicked the button in the confirmation email: Freemius sends them back with the install's keys.
+		 */
+		public function maybe_complete_pending_activation() {
+			// The one-time token, checked below, does the job of a nonce, which would expire before a late click.
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended
+			$action = isset( $_REQUEST['fs_action'] ) && \is_string( $_REQUEST['fs_action'] ) ? \sanitize_text_field( \wp_unslash( $_REQUEST['fs_action'] ) ) : '';
+			if ( $this->slug . '_activate_new' !== $action || \wp_doing_ajax() || ! \current_user_can( 'manage_options' ) || ! $this->is_pending_activation() ) {
+				return;
+			}
+			$token = isset( $_REQUEST['fs_token'] ) && \is_string( $_REQUEST['fs_token'] ) ? \sanitize_text_field( \wp_unslash( $_REQUEST['fs_token'] ) ) : '';
+			if ( ! \hash_equals( $this->get_plugin_data( 'pending_activation' )['token'], $token ) ) {
+				return;
+			}
+			$this->save_install( \wp_unslash( $_REQUEST ) ); // Ids and keys are validated in save_install().
+			// phpcs:enable
+
+			// Always redirect, so the keys don't stay in the address bar.
+			\wp_safe_redirect( $this->get_page_url() );
+			exit;
 		}
 
 		public function ajax_dismiss() {
-			\check_ajax_referer( 'fs_dismiss_' . $this->id, 'security' );
-			if ( ! \current_user_can( 'manage_options' ) ) {
-				\wp_send_json_error( 'Permission denied.' );
+			$this->check_ajax_request( 'fs_dismiss' );
+			$this->set_plugin_data( 'is_anonymous', array( 'is' => true, 'timestamp' => \time() ) );
+			\wp_send_json_success( array( 'redirect' => $this->get_page_url() ) );
+		}
+
+		/**
+		 * Opt out of, or back in to, one permission group.
+		 */
+		public function ajax_toggle_permission() {
+			$this->check_ajax_request( 'fs_toggle_permission' );
+
+			$group      = isset( $_POST['group'] ) ? \sanitize_key( $_POST['group'] ) : '';
+			$is_enabled = isset( $_POST['is_enabled'] ) && 'true' === $_POST['is_enabled'];
+
+			if ( ! $this->is_connected() || ! \in_array( $group, array( 'communication', 'diagnostic' ), true ) ) {
+				\wp_send_json_error( \__( 'User never opted-in.', 'pev-fs-lite' ) );
 			}
-			$this->set_plugin_data( 'is_anonymous', array( 'is' => true ) );
+
+			$permissions = array( 'communication' === $group ? 'user' : 'site' );
+			if ( ! $is_enabled ) {
+				// fs-lite never tracks the plugins and themes list; the Freemius SDK also turns it off here.
+				$permissions[] = 'extensions';
+			}
+
+			$response = $this->call_install_api( '/permissions', array(
+				'permissions' => \implode( ',', $permissions ),
+				'is_enabled'  => $is_enabled,
+			) );
+			if ( \is_wp_error( $response ) || ! empty( $response['error'] ) ) {
+				\wp_send_json_error( \is_wp_error( $response ) ? $response->get_error_message() : \__( 'Freemius returned an unexpected response. Please try again.', 'pev-fs-lite' ) );
+			}
+
+			$this->set_plugin_data( 'communication' === $group ? 'is_communication_allowed' : 'is_tracking_allowed', $is_enabled );
 			\wp_send_json_success();
 		}
 
-		public function maybe_display_optin_notice() {
-			if ( ! \current_user_can( 'manage_options' ) || $this->is_connected() || $this->is_anonymous() ) {
-				return;
+		/**
+		 * The plugin's own admin page.
+		 */
+		private function get_page_url() {
+			$menu = $this->params['menu'] ?? array();
+			if ( empty( $menu['slug'] ) ) {
+				return \admin_url( $this->is_theme() ? 'themes.php' : 'plugins.php' );
 			}
-			
-			$is_plugin_page = false;
-			$screen			= \get_current_screen();
-			$is_standalone	= ! empty( $_GET['fs_connect'] ) && '1' === \sanitize_key( $_GET['fs_connect'] );
-			
-			if ( $is_standalone ) {
-				$is_plugin_page = true;
-				\add_filter( 'admin_body_class', array( $this, 'add_standalone_body_class' ) );
-			} elseif ( $screen ) {
-				// sanitize_key() trims, lowercases and strips non-alphanumeric chars; safe for slug comparison.
-				$page = isset( $_GET['page'] ) ? \sanitize_key( $_GET['page'] ) : '';
-				if ( $page === $this->slug || ( isset($this->params['menu']['slug']) && $page === $this->params['menu']['slug'] ) ) {
-					$is_plugin_page = true;
-				}
-			}
-			
-			if ( ! $is_plugin_page ) {
-				return;
-			}
-			
-			$react_data = $this->get_common_ui_data( $is_standalone );
-			
-			echo '<div id="pev-fs-lite-root-' . \esc_attr( $this->id ) . '" class="pev-fs-lite-root pevFSLite" data-info="' . \esc_attr( \wp_json_encode( $react_data ) ) . '"></div>';
-			
-			if ( $is_standalone ) {
-				\wp_deregister_script( 'wp-auth-check' );
-				include( ABSPATH . 'wp-admin/admin-footer.php' );
-				// Use wp_die() instead of die() to allow WordPress shutdown hooks to run.
-				\wp_die();
-			}
+			return \add_query_arg( 'page', $menu['slug'], \admin_url( $menu['parent']['slug'] ?? 'admin.php' ) );
 		}
 
-		public function render_optin_popup() {
-			$screen = \get_current_screen();
-			
-			if ( ! $screen || 'plugins' !== $screen->base || ( $this->is_connected() && $this->is_tracking_allowed() ) || ! \current_user_can( 'manage_options' ) ) {
-				return;
-			}
-			
-			$popup_data = $this->get_common_ui_data();
-			
-			echo '<div id="pev-fs-lite-popup-root-' . \esc_attr( $this->id ) . '" class="pev-fs-lite-popup-root" data-info="' . \esc_attr( \wp_json_encode( $popup_data ) ) . '"></div>';
+		/**
+		 * The opt-in form, also after the user skipped it.
+		 */
+		public function get_opt_in_url() {
+			return \add_query_arg( 'fs_connect', $this->id, $this->get_page_url() );
 		}
 
-		private function get_common_ui_data( $is_standalone = false ) {
-			$accounts = $this->get_accounts();
-			$current_user = \wp_get_current_user();
-			global $wp_version;
-			$site_url = \home_url();
+		/**
+		 * True on the plugin's page when it should show the opt-in form instead of the page itself.
+		 */
+		private function is_opt_in_page() {
+			if ( ! $this->is_plugin_page() || $this->is_connected() || ! \current_user_can( 'manage_options' ) ) {
+				return false;
+			}
+			$is_requested = isset( $_GET['fs_connect'] ) && (string) $this->id === \sanitize_key( $_GET['fs_connect'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return $is_requested || ( ! $this->is_anonymous() && ! $this->is_pending_activation() );
+		}
 
-			return array(
-				'id'            => $this->id,
-				'slug'          => $this->slug,
-				'name'          => $this->name,
-				'version'       => $this->version,
-				'sdk_version'   => $this->sdk_version,
-				'is_connected'  => $this->is_connected(),
-				'public_key'    => $this->public_key,
-				'is_premium'    => $this->is_premium(),
-				'user'          => array(
-					'email'      => $current_user->user_email,
-					'first_name' => $current_user->first_name,
-					'last_name'  => $current_user->last_name,
-				),
-				'site'          => array(
-					'name' => \get_bloginfo( 'name' ),
-					'url'  => $site_url,
-					'uid'  => $accounts['unique_id'] ?? $this->get_anonymous_id(),
-					'icon' => ( \function_exists( 'get_site_icon_url' ) && \get_site_icon_url() ) ? \get_site_icon_url() : '',
-				),
-				'technical'     => array(
-					'wp_version'   => $wp_version,
-					'php_version'  => \phpversion(),
-					'language'     => \get_bloginfo( 'language' ),
-					'is_localhost' => ( \strpos( $site_url, 'localhost' ) !== false || \strpos( $site_url, '127.0.0.1' ) !== false ),
-				),
-				'urls'          => array(
-					'return'  => $is_standalone ? $this->get_opt_in_url() : \admin_url( 'plugins.php' ),
-					'account' => \admin_url( 'admin.php?page=' . \sanitize_key( $this->slug ) . '-account' ),
-				),
-				'standalone'    => $is_standalone,
-				'ajax_url'      => \admin_url( 'admin-ajax.php' ),
+		private function is_plugin_page() {
+			$page = isset( $_GET['page'] ) ? \sanitize_text_field( \wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return \is_admin() && '' !== $page && ( $this->params['menu']['slug'] ?? '' ) === $page;
+		}
+
+		public function maybe_replace_plugin_page() {
+			if ( ! $this->is_opt_in_page() ) {
+				return;
+			}
+			$hook = \get_plugin_page_hookname( $this->params['menu']['slug'], $this->params['menu']['parent']['slug'] ?? '' );
+			\remove_all_actions( $hook );
+			\add_action( $hook, array( $this, 'render_opt_in_page' ) );
+		}
+
+		public function render_opt_in_page() {
+			$user = \wp_get_current_user();
+
+			$this->render_root( 'opt-in', array(
+				'version'       => $this->get_version(),
+				'icon'          => $this->params['plugin_icon'] ?? '',
+				'first_name'    => $user->first_name ? $user->first_name : $user->nickname,
+				// The current address, where "Re-send activation email" sends to, even if it changed since the first email.
+				'pending_email' => $this->is_pending_activation() ? $user->user_email : '',
+				// The plugin was already active when an update added the opt-in.
+				'is_update'     => ! $this->get_plugin_data( 'activation_timestamp' ),
 				'nonces'        => array(
 					'connect' => \wp_create_nonce( 'fs_connect_' . $this->id ),
 					'dismiss' => \wp_create_nonce( 'fs_dismiss_' . $this->id ),
 				),
+			) );
+		}
+
+		public function render_opt_out_dialog() {
+			if ( ! $this->is_connected() || ! $this->is_plugins_screen() ) {
+				return;
+			}
+			$this->render_root( 'opt-out', array(
+				'groups' => array(
+					'communication' => $this->is_group_allowed( 'communication' ),
+					'diagnostic'    => $this->is_group_allowed( 'diagnostic' ),
+				),
+				'nonces' => array( 'toggle' => \wp_create_nonce( 'fs_toggle_permission_' . $this->id ) ),
+			) );
+		}
+
+		/**
+		 * Print an element that src/index.js turns into the given view.
+		 */
+		private function render_root( $view, $data ) {
+			$data = \array_merge( array(
+				'id'       => $this->id,
+				'slug'     => $this->slug,
+				'type'     => $this->type,
+				'name'     => $this->get_name(),
+				'ajax_url' => \admin_url( 'admin-ajax.php' ),
+			), $data );
+			\printf( '<div class="pev-fs-lite-root pevFSLite" data-view="%s" data-info="%s"></div>', \esc_attr( $view ), \esc_attr( \wp_json_encode( $data ) ) );
+		}
+
+		private function is_plugins_screen() {
+			$screen = \get_current_screen();
+			return $screen && 'plugins' === $screen->base && \current_user_can( 'manage_options' );
+		}
+
+		public function render_pending_notice() {
+			if ( ! $this->is_pending_activation() || $this->is_opt_in_page() || ! ( $this->is_plugins_screen() || ( $this->is_plugin_page() && \current_user_can( 'manage_options' ) ) ) ) {
+				return;
+			}
+			$message = \sprintf(
+				/* translators: 1: plugin name, 2: email address, 3: "complete the opt-in". */
+				\esc_html__( 'You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s.', 'pev-fs-lite' ),
+				'<b>' . \esc_html( $this->get_name() ) . '</b>',
+				'<b>' . \esc_html( $this->get_plugin_data( 'pending_activation' )['email'] ) . '</b>',
+				\esc_html__( 'complete the opt-in', 'pev-fs-lite' )
 			);
+			// The class keeps the notice visible on dashboards that hide other plugins' notices.
+			\printf( '<div class="pev-fs-lite-root"><div class="notice notice-success inline is-dismissible"><p><b>%s</b> %s</p></div></div>', \esc_html__( 'Thanks!', 'pev-fs-lite' ), \wp_kses( $message, array( 'b' => array() ) ) );
 		}
 
 		public function maybe_redirect_after_activation() {
-			if ( \get_transient( 'fs_was_activated_' . $this->slug ) ) {
-				\delete_transient( 'fs_was_activated_' . $this->slug );
-				if ( \is_admin() && ! isset( $_GET['activate-multi'] ) ) {
-					if ( $this->is_connected() ) {
-						$install_id = $this->get_install_id();
-						if ( $install_id ) {
-							$this->call_api( "/plugins/{$this->id}/installs/{$install_id}.json", 'PUT', array( 'is_active' => true, 'is_uninstalled' => false ) );
-						}
-						return;
-					}
-					if ( $this->is_anonymous() ) {
-						return;
-					}
-					$redirect_url = isset( $this->params['menu']['slug'] ) ? \admin_url( 'admin.php?page=' . \sanitize_key( $this->params['menu']['slug'] ) ) : ( $this->is_plugin() ? \admin_url( 'plugins.php' ) : '' );
-					if ( $redirect_url ) {
-						\wp_safe_redirect( \add_query_arg( 'fs_connect', '1', $redirect_url ) );
-						exit;
-					}
-				}
-			}
-		}
-
-		public function add_tracking_links() {
-			if ( ! \current_user_can( 'manage_options' ) || ! $this->is_plugin() ) {
+			// admin_init also runs for AJAX and logged-out requests; those must not use up the redirect.
+			if ( \wp_doing_ajax() || ! \current_user_can( 'manage_options' ) || ! \get_transient( 'fs_was_activated_' . $this->slug ) ) {
 				return;
 			}
-			
-			$link_text	= '';
-			$url		= '#';
-			$is_popup	= false;
-			
-			if ( $this->is_connected() ) {
-				if ( $this->is_tracking_allowed() ) {
-					$link_text		= \__( 'Opt Out', 'pev-fs-lite' );
-					$url			= \wp_nonce_url( \add_query_arg( array( 'action' => 'fs_toggle_tracking_' . $this->id, 'tracking' => '0' ), \admin_url( 'admin-ajax.php' ) ), 'fs_toggle_tracking_' . $this->id );
-				} else {
-					$link_text	= \__( 'Opt In', 'pev-fs-lite' );
-					$is_popup	= true;
-				}
-			} else {
-				$link_text	= \__( 'Opt In', 'pev-fs-lite' );
-				$is_popup	= true;
-			}
+			\delete_transient( 'fs_was_activated_' . $this->slug );
 
-			if ( $link_text ) {
-				$this_id		= $this->id;
-				$this_basename	= $this->plugin_basename;
-				\add_filter( 'plugin_action_links_' . $this_basename, function( $links ) use ( $link_text, $url, $is_popup, $this_id ) {
-					if ( $is_popup ) {
-						$onclick	= 'event.preventDefault(); document.dispatchEvent(new CustomEvent("fsLiteOpenOptIn_' . \esc_js( $this_id ) . '"));';
-						$link		= \sprintf( '<a href="#" onclick="%s" class="fs-opt-in-popup-trigger" data-module-id="%s">%s</a>', \esc_attr( $onclick ), \esc_attr( $this_id ), \esc_html( $link_text ) );
-					} else {
-						$link		= \sprintf( '<a href="%s">%s</a>', \esc_url( $url ), \esc_html( $link_text ) );
-					}
-					\array_unshift( $links, $link );
-					return $links;
-				}, 10 );
+			if ( $this->is_connected() ) {
+				$this->update_install_status( array( 'is_active' => true, 'is_uninstalled' => false ) );
+				return;
 			}
+			if ( $this->is_anonymous() || $this->is_pending_activation() || $this->is_survey_snoozed() || isset( $_GET['activate-multi'] ) || empty( $this->params['menu']['slug'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				return;
+			}
+			\wp_safe_redirect( $this->get_page_url() );
+			exit;
 		}
 
-		public function ajax_toggle_tracking() {
-			\check_admin_referer( 'fs_toggle_tracking_' . $this->id );
+		/**
+		 * Add the "Opt In" or "Opt Out" link before "Deactivate", and mark the row for the deactivation survey.
+		 */
+		public function filter_action_links( $links ) {
 			if ( ! \current_user_can( 'manage_options' ) ) {
-				\wp_die( 'Permission denied.' );
+				return $links;
 			}
-			
-			$enable = isset( $_GET['tracking'] ) && '1' === $_GET['tracking'];
-			
-			$this->set_plugin_data( 'is_tracking_allowed', $enable );
-			
-			if ( $this->is_connected() ) {
-				$install_id = $this->get_install_id();
-				if ( $install_id ) {
-					$this->call_service_api( array( 
-						'is_diagnostic_tracking_allowed' => $enable ? '1' : '0', 
-						'is_marketing_allowed'          => $enable ? '1' : '0' 
-					) );
+
+			$link = \sprintf(
+				'<a href="%s" data-fs-opt-out="%s">%s</a>',
+				\esc_url( $this->is_connected() ? '#' : $this->get_opt_in_url() ),
+				\esc_attr( $this->is_connected() ? $this->id : '' ),
+				$this->is_tracking_allowed() ? \esc_html__( 'Opt Out', 'pev-fs-lite' ) : \esc_html__( 'Opt In', 'pev-fs-lite' )
+			);
+
+			$sorted = array();
+			foreach ( $links as $key => $value ) {
+				if ( 'deactivate' === $key ) {
+					$sorted[ 'opt-in-or-opt-out ' . $this->slug ] = $link;
+					$value .= \sprintf( '<i class="fs-module-id" data-module-id="%s"></i>', \esc_attr( $this->id ) );
 				}
+				$sorted[ $key ] = $value;
 			}
-			
-			\wp_safe_redirect( \admin_url( 'plugins.php' ) );
-			exit;
+			return $sorted;
 		}
 	}
 }

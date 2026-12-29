@@ -1,12 +1,10 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 
-import { StartGuide, Pricing, Shortcode, Support } from '@pev-tools/Admin';
+import { Home, StartGuide, Pricing, Shortcode, Support } from '@pev-tools/Admin';
 
 import Layout from './Layout';
-import Home from './Home';
 import Settings from './Settings';
 import useGetInfo from '../hook/useData';
-import { docsSteps } from '../helper/data';
 
 const App = (props) => {
 	const info = useGetInfo(props);
@@ -20,7 +18,7 @@ const App = (props) => {
 
 				<Route path='welcome' element={<Home {...info} />} />
 
-				<Route path='start-guide' element={<StartGuide {...info} docsSteps={docsSteps} />} />
+				<Route path='start-guide' element={<StartGuide {...info} />} />
 
 				{'proplus' !== planName && <Route path='pricing' element={<Pricing {...info} />} />}
 

@@ -29,8 +29,8 @@ if( !class_exists( 'DesignLibrary' ) ) {
 				wp_send_json_error( __( 'Invalid Request', 'swipe-slider' ), 403 );
 			}
 
-			if ( ! current_user_can( 'edit_posts' ) ) {
-				wp_send_json_error( __( 'Unauthorized permission', 'swipe-slider' ), 403 );
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( __( 'Only an administrator can change the Design Library connection.', 'swipe-slider' ), 403 );
 			}
 
 			$connected = isset( $_POST['connected'] ) ? filter_var( wp_unslash( $_POST['connected'] ), FILTER_VALIDATE_BOOLEAN ) : true;
@@ -127,6 +127,7 @@ if( !class_exists( 'DesignLibrary' ) ) {
 			}
 
 			try {
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Block markup with HTML comments, which sanitizing would break. It is only sent back to the same user's editor, and WordPress filters it when the post is saved.
 				$content = isset( $_POST['original_content'] ) && is_string( $_POST['original_content'] ) ? wp_check_invalid_utf8( wp_unslash( $_POST['original_content'] ) ) : '';
 				if ( strlen( $content ) > 1048576 ) {
 					wp_send_json_error( __( 'Template content is too large.', 'swipe-slider' ), 413 );

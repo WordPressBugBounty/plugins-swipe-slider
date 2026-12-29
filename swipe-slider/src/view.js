@@ -1,3 +1,5 @@
+// Old front-end script. Pages cached before 0.26 still load it, so it can be removed after a couple of releases.
+// New pages use frontend.js.
 import { createRoot } from 'react-dom';
 
 import 'swiper/css/bundle';

@@ -3,9 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 if ( ! function_exists( 'fs_lite_dynamic_init' ) ) {
 	function fs_lite_dynamic_init( $module ) {
-		if ( \function_exists( 'fs_dynamic_init' ) ) {
-			return fs_dynamic_init( $module );
-		}
+		// Never hand over to fs_dynamic_init(): it may belong to another plugin and it keeps its own opt-in state.
 		return PEVFSLite::instance( $module );
 	}
 }
@@ -28,12 +26,12 @@ if ( ! class_exists( 'PEVFSLite' ) ) {
 		private $slug;
 		private $version;
 		private $type;
-		private $name;
 		private $params;
 		private $plugin_basename = '';
+		private $plugin_file = '';
 		private $plugin_path;
 		private $plugin_url;
-		private $sdk_version = '1.1.0';
+		private $sdk_version = '1.2.0';
 
 		public static function instance( $module ) {
 			$slug = $module['slug'];
@@ -54,11 +52,10 @@ if ( ! class_exists( 'PEVFSLite' ) ) {
 			$this->slug = $module['slug'];
 			$this->version = $module['version'] ?? '1.0.0';
 			$this->type = $module['type'] ?? 'plugin';
-			$this->name = $module['menu']['page_title'] ?? $this->slug;
 
 			if ( $this->is_plugin() ) {
-				$file = $module['plugin_file'] ?? $this->slug . '/' . $this->slug . '.php';
-				$this->plugin_basename = \plugin_basename( $file );
+				$this->plugin_file = $module['plugin_file'] ?? \WP_PLUGIN_DIR . '/' . $this->slug . '/' . $this->slug . '.php';
+				$this->plugin_basename = \plugin_basename( $this->plugin_file );
 			}
 
 			$this->init();
@@ -71,18 +68,6 @@ if ( ! class_exists( 'PEVFSLite' ) ) {
 			$this->init_optin();
 			$this->init_uninstall();
 			$this->init_assets();
-		}
-
-		public function is_anonymous() {
-			$anon = $this->get_plugin_data( 'is_anonymous', false );
-			return is_array( $anon ) ? (bool)$anon['is'] : (bool)$anon;
-		}
-
-		public function get_opt_in_url() {
-			return \add_query_arg( array(
-				'fs_action'	=> $this->slug . '_activate_new',
-				'_wpnonce'	=> \wp_create_nonce( 'fs_activate_' . $this->slug ),
-			), \admin_url( 'plugins.php' ) );
 		}
 
 		public function set_basename( $is_premium, $file ) {

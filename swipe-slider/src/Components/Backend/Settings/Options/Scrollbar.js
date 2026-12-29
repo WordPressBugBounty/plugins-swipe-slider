@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody } from '@wordpress/components';
+import { PanelBody, ToggleControl } from '@wordpress/components';
 
 
 import { ColorControl, Notice } from '../../../../../../pev-tools/Components';

@@ -6,8 +6,8 @@
 		'wp-api-fetch',
 		'wp-components',
 		'wp-data',
-		'wp-element',
+		'wp-html-entities',
 		'wp-i18n'
 	),
-	'version' => '97fd67a66630dc5f7865'
+	'version' => '85dbd729024a629d5be7'
 );

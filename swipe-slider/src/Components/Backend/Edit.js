@@ -59,7 +59,7 @@ const Edit = (props) => {
 			<Style attributes={attributes} id={id} />
 
 			<FillPopup isOpen={contentPopup} onClose={() => setContentPopup(false)}>
-				<BlocksEditor content={slides[activeIndex].content} onChange={val => updateSlide(activeIndex, 'content', val)} allowedBlockTypes='*' />
+				<BlocksEditor content={slides[activeIndex]?.content || ''} onChange={val => updateSlide(activeIndex, 'content', val)} allowedBlockTypes='*' />
 			</FillPopup>
 
 			<div className={`${prefix} ${options.effect}Effect`}>

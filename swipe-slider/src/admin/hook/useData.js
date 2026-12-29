@@ -1,9 +1,9 @@
 import { pluginSlug } from '../../helper/data';
-import { freemius } from '../helper/data';
+import { dashboard, docsSteps, freemius, proAdvertise, releaseTimeline } from '../helper/data';
 import featureImg from '../../assets/feature.svg';
 import iconImg from '../../assets/icon.svg';
 
-const useGetInfo = ({ version, isFr, plan = {}, miftah }) => {
+const useGetInfo = ({ version, isFr, plan = {}, miftah, wpVersion, phpVersion }) => {
 	const isPro = 'free' !== plan?.name;
 	const proSuffix = plan?.title ? ` ${plan?.title}` : '';
 
@@ -24,6 +24,12 @@ const useGetInfo = ({ version, isFr, plan = {}, miftah }) => {
 		plan,
 		license_key: miftah || '',
 		freemius,
+		proAdvertise,
+		...dashboard,
+		docsSteps,
+		releaseTimeline,
+		wpVersion,
+		phpVersion,
 		links: {
 			org: `https://wordpress.org/plugins/${pluginSlug}/`,
 			landing: `https://pluginenvision.com/plugins/${pluginSlug}/`,

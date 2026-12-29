@@ -28,7 +28,7 @@ if ( ! class_exists( 'Submenu' ) ) {
 						'miftah' => is_object( evss_fs()->_get_license() ) ? evss_fs()->_get_license()->secret_key : '',
 					] : [];
 					?>
-					<div id='evssDashboard' data-info='<?php echo esc_attr( wp_json_encode( array_merge( [ 'version' => EVSS_VERSION, 'plan' => [ 'name' => 'free' ], 'isFr' => EVSS_IS_FR ], $evssFreemiusInfo ) ) ); ?>'></div>
+					<div id='evssDashboard' data-info='<?php echo esc_attr( wp_json_encode( array_merge( [ 'version' => EVSS_VERSION, 'wpVersion' => get_bloginfo( 'version' ), 'phpVersion' => PHP_VERSION, 'plan' => [ 'name' => 'free' ], 'isFr' => EVSS_IS_FR ], $evssFreemiusInfo ) ) ); ?>'></div>
 					<?php
 				}
 			);
@@ -40,12 +40,18 @@ if ( ! class_exists( 'Submenu' ) ) {
 					wp_enqueue_style( 'evss-admin-dashboard', EVSS_DIR_URL . 'build/admin/dashboard.css', [], EVSS_VERSION );
 				}
 
-				$dependencies = [ 'react', 'react-dom', 'wp-i18n', 'wp-data', 'wp-util' ];
+				// "View details" window of the plugins in the dashboard
+				if ( current_user_can( 'install_plugins' ) ) {
+					add_thickbox();
+					wp_enqueue_script( 'plugin-install' );
+				}
+
+				$dependencies = [ 'react', 'react-dom', 'wp-i18n', 'wp-data', 'wp-core-data', 'wp-util' ];
 
 				$asset_file = EVSS_DIR_PATH . 'build/admin/dashboard.asset.php';
 				if ( file_exists( $asset_file ) ) {
 					$asset        = require_once $asset_file;
-					$dependencies = array_merge( $asset['dependencies'], [ 'wp-util' ] );
+					$dependencies = array_merge( $asset['dependencies'], [ 'wp-core-data', 'wp-util' ] );
 				}
 
 				if ( file_exists( EVSS_DIR_PATH . 'build/admin/dashboard.js' ) ) {

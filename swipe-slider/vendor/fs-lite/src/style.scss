@@ -1,0 +1,585 @@
+/*
+ * The design of the Freemius WordPress SDK's opt-in form, opt-out dialog and deactivation survey, limited to fs-lite.
+ * Adapted from assets/css/admin in https://github.com/Freemius/wordpress-sdk, (c) Freemius, Inc., GPLv3.
+ */
+/* stylelint-disable selector-id-pattern */
+
+body.has-fs-modal {
+	overflow: hidden;
+}
+
+.pevFSLite {
+
+	// Shared by the opt-in form and the opt-out dialog.
+	.fs-tooltip-trigger {
+		position: relative;
+
+		&:not(a) {
+			cursor: help;
+		}
+
+		.dashicons {
+			float: none !important;
+		}
+
+		.fs-tooltip {
+			position: absolute;
+			right: 0;
+			bottom: 100%;
+			left: -17px;
+			z-index: 999999;
+			visibility: hidden;
+			margin-bottom: 5px;
+			padding: 10px;
+			border-radius: 5px;
+			background: rgba(0, 0, 0, 0.8);
+			box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+			color: #fff !important;
+			font-family: arial, serif;
+			font-size: 12px;
+			font-weight: 700;
+			line-height: 1.3em;
+			text-align: left;
+			text-transform: none !important;
+			opacity: 0;
+			transition: opacity 0.3s ease-in-out;
+
+			&::after {
+				content: " ";
+				position: absolute;
+				top: 100%;
+				left: 21px;
+				display: block;
+				width: 0;
+				height: 0;
+				border-color: rgba(0, 0, 0, 0.8) transparent transparent;
+				border-style: solid;
+				border-width: 5px 5px 0;
+			}
+		}
+
+		&:hover .fs-tooltip {
+			visibility: visible;
+			opacity: 1;
+		}
+	}
+
+	.fs-permissions {
+
+		ul {
+			height: 0;
+			margin: 0;
+			overflow: hidden;
+
+			li {
+				position: relative;
+				margin: 0;
+				padding: 17px 15px;
+
+				> i.dashicons {
+					float: left;
+					width: 30px;
+					height: 30px;
+					padding: 5px;
+					font-size: 30px;
+				}
+			}
+		}
+
+		.fs-permission-description {
+			margin-left: 55px;
+
+			span {
+				color: #23282d;
+				font-size: 14px;
+				font-weight: 500;
+			}
+
+			.fs-tooltip {
+				font-size: 13px;
+				font-weight: 700;
+			}
+
+			.fs-tooltip-trigger .dashicons {
+				margin: -1px 2px 0;
+			}
+
+			p {
+				margin: 2px 0 0;
+			}
+		}
+
+		.fs-permission.fs-disabled,
+		.fs-permission.fs-disabled .fs-permission-description span {
+			color: #aaa;
+		}
+
+		&.fs-open {
+			background: #fff;
+
+			ul {
+				height: auto;
+				margin: 20px 0 10px;
+				overflow: initial;
+			}
+		}
+	}
+
+	// Opt-in form.
+	#pev_fs_connect {
+		width: 484px;
+		margin: 60px auto 20px;
+
+		a {
+			color: inherit;
+
+			&:not(.button) {
+				text-decoration: underline;
+			}
+		}
+
+		.fs-header {
+			position: relative;
+			height: 0;
+			padding: 0;
+			line-height: 0;
+
+			.fs-plugin-icon {
+				position: absolute;
+				top: -23px;
+				left: 50%;
+				z-index: 1;
+				width: 80px;
+				height: 80px;
+				margin-left: -44px;
+				padding: 3px;
+				overflow: hidden;
+				border: 1px solid #efefef;
+				border-radius: 50%;
+				background: #fff;
+
+				img {
+					width: 80px;
+					height: 80px;
+					border-radius: 50%;
+				}
+			}
+		}
+
+		.fs-box-container {
+			padding-top: 40px;
+			overflow: hidden;
+			border-radius: 3px;
+			background: #f0f0f1;
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+		}
+
+		.fs-content {
+			padding: 30px 20px;
+			background: #fff;
+
+			.fs-error {
+				margin-bottom: 10px;
+				padding: 5px;
+				border: 1px solid #d3135a;
+				background: snow;
+				box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.1);
+				color: #d3135a;
+				text-align: center;
+			}
+
+			h2 {
+				line-height: 1.5em;
+			}
+
+			p {
+				margin: 0;
+				padding: 0;
+				font-size: 1.2em;
+			}
+		}
+
+		.fs-actions {
+			padding: 10px 20px;
+			border: solid #f1f1f1;
+			border-width: 1px 0;
+			background: #fff;
+
+			.button {
+				height: 37px;
+				margin-bottom: 0;
+				padding: 0 10px 1px;
+				font-size: 16px;
+				line-height: 35px;
+
+				&.button-primary {
+					padding-right: 15px;
+					padding-left: 15px;
+
+					&::after {
+						content: " ➜";
+					}
+				}
+
+				&.button-secondary {
+					float: right;
+				}
+			}
+		}
+
+		&.fs-anonymous-disabled .fs-actions .button.button-primary {
+			width: 100%;
+		}
+
+		.fs-permissions {
+			padding: 10px 20px;
+			background: #fff;
+			transition: background 0.5s ease;
+
+			> .fs-trigger {
+				display: block;
+				font-size: 0.9em;
+				text-align: center;
+				text-decoration: none;
+
+				.fs-arrow::after {
+					content: "→";
+					display: inline-block;
+					width: 20px;
+				}
+			}
+
+			&.fs-open > .fs-trigger .fs-arrow::after {
+				content: "↓";
+			}
+
+			ul li {
+				padding-right: 0;
+				padding-left: 0;
+			}
+		}
+
+		.fs-terms {
+			padding: 10px 5px;
+			font-size: 0.85em;
+			text-align: center;
+
+			&,
+			a {
+				color: #999;
+			}
+
+			a {
+				text-decoration: none;
+			}
+		}
+
+		@media screen and (max-width: 483px) {
+			width: auto;
+			margin: 30px 0 0 -10px;
+
+			.fs-box-container {
+				box-shadow: none;
+			}
+
+			.fs-permissions ul {
+				height: auto;
+				margin: 20px;
+			}
+		}
+	}
+
+	// Dialogs.
+	.fs-modal {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 100000;
+		display: none;
+		width: 100%;
+		height: 100%;
+		overflow: auto;
+		background: rgba(0, 0, 0, 0.6);
+
+		@media (min-width: 961px) {
+			padding-left: 160px;
+		}
+
+		&.active {
+			display: block;
+
+			.fs-modal-dialog {
+				top: 10%;
+			}
+		}
+
+		.dashicons {
+			vertical-align: middle;
+		}
+
+		.fs-modal-dialog {
+			position: absolute;
+			top: -100%;
+			left: 50%;
+			z-index: 100001;
+			width: 596px;
+			margin-left: -298px;
+			padding-bottom: 30px;
+			background: transparent;
+
+			@media (max-width: 650px) {
+				box-sizing: border-box;
+				width: 100%;
+				margin-left: -50%;
+				padding-right: 10px;
+				padding-left: 10px;
+
+				.fs-modal-panel > h3 > strong {
+					font-size: 1.3em;
+				}
+			}
+		}
+
+		.fs-modal-header {
+			position: relative;
+			margin-bottom: -10px;
+			padding: 15px 20px;
+			border-bottom: 1px solid #eee;
+			background: #fbfbfb;
+
+			h4 {
+				margin: 0;
+				padding: 0;
+				color: #cacaca;
+				font-size: 1.2em;
+				font-weight: 700;
+				letter-spacing: 0.6px;
+				text-shadow: 1px 1px 1px #fff;
+				text-transform: uppercase;
+				-webkit-font-smoothing: antialiased;
+			}
+
+			.fs-close {
+				position: absolute;
+				top: 12px;
+				right: 10px;
+				padding: 3px;
+				border-radius: 20px;
+				color: #bbb;
+				cursor: pointer;
+				transition: all 0.2s ease-in-out;
+
+				&:hover {
+					background: #aaa;
+					color: #fff;
+				}
+
+				.dashicons {
+					text-decoration: none;
+				}
+			}
+		}
+
+		.fs-modal-body,
+		.fs-modal-footer {
+			padding: 20px;
+			border: 0;
+			background: #fefefe;
+		}
+
+		.fs-modal-body {
+
+			p {
+				font-size: 14px;
+			}
+
+			> div {
+				margin-top: 10px;
+			}
+		}
+
+		.fs-modal-footer {
+			border-top: 1px solid #eee;
+			text-align: right;
+
+			> .button {
+				margin: 0 7px;
+
+				&:last-of-type {
+					margin: 0;
+				}
+			}
+		}
+
+		.fs-modal-panel > .notice.inline {
+			margin: 0;
+		}
+	}
+
+	// Opt-out dialog.
+	.fs-modal-opt-out {
+
+		.fs-modal-footer .fs-opt-out-button {
+			margin-right: 10px;
+			line-height: 30px;
+		}
+
+		.fs-permissions {
+			margin-top: 0 !important;
+
+			.fs-permissions-section--header .fs-group-opt-out-button {
+				float: right;
+				line-height: 1.1em;
+			}
+
+			.fs-permissions-section--header-title {
+				display: block;
+				margin: 0.5em 0;
+				font-size: 1.1em;
+				font-weight: 600;
+				line-height: 1.1em;
+				text-transform: uppercase;
+			}
+
+			.fs-permissions-section--desc {
+				margin-top: 0;
+			}
+
+			hr {
+				margin: 25px 0 20px;
+				border: 0;
+				border-top: 1px solid #eee;
+			}
+
+			ul {
+				margin: 10px 0 0;
+				border: 1px solid #c3c4c7;
+				border-radius: 3px;
+				box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+
+				li {
+					border-bottom: 1px solid #d7dde1;
+					border-left: 4px solid #72aee6;
+
+					&.fs-disabled {
+						border-left-color: rgba(114, 174, 230, 0);
+					}
+
+					&:last-child {
+						border-bottom: none;
+					}
+				}
+			}
+		}
+	}
+
+	// Deactivation survey.
+	.fs-modal-deactivation-feedback {
+
+		.internal-message,
+		.reason-input {
+			margin: 3px 0 3px 22px;
+
+			input,
+			textarea {
+				width: 100%;
+			}
+		}
+
+		.internal-message {
+			padding: 7px;
+			border: 1px solid #ccc;
+		}
+
+		.feedback-from-snooze-label {
+			float: left;
+			line-height: 30px;
+		}
+
+		.fs-modal-panel {
+			margin-top: 0 !important;
+
+			h3 {
+				margin-top: 10px;
+				margin-bottom: 0;
+				font-size: 16px;
+				line-height: 1.5em;
+			}
+		}
+	}
+}
+
+.rtl .pevFSLite {
+
+	.fs-tooltip-trigger .fs-tooltip {
+		right: -17px;
+		left: auto;
+		text-align: right;
+
+		&::after {
+			right: 21px;
+			left: auto;
+		}
+	}
+
+	.fs-permissions {
+
+		ul li > i.dashicons {
+			float: right;
+		}
+
+		.fs-permission-description {
+			margin-right: 55px;
+			margin-left: 0;
+		}
+	}
+
+	#pev_fs_connect {
+
+		.fs-actions {
+			background: #c0c7ca;
+
+			.button.button-primary::after {
+				content: " »";
+			}
+
+			.button.button-secondary {
+				float: left;
+			}
+		}
+
+		.fs-permissions:not(.fs-open) > .fs-trigger .fs-arrow::after {
+			content: "←";
+		}
+	}
+
+	.fs-modal {
+
+		@media (min-width: 961px) {
+			padding-right: 160px;
+			padding-left: 0;
+		}
+
+		.fs-modal-header .fs-close {
+			right: auto;
+			left: 20px;
+		}
+
+		.fs-modal-footer {
+			text-align: left;
+		}
+	}
+
+	.fs-modal-opt-out .fs-permissions ul li {
+		border-right: 4px solid #72aee6;
+		border-left: none;
+
+		&.fs-disabled {
+			border-right-color: transparent;
+		}
+	}
+
+	.fs-modal-deactivation-feedback .feedback-from-snooze-label {
+		float: right;
+	}
+}

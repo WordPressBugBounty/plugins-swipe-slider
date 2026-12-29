@@ -14,7 +14,7 @@ import Options from './Options/Options';
 import Style from './Style/Style';
 import { ajaxHandles, planLink } from '../../../helper/data';
 
-/* global evssLibraryConnected */
+/* global evssLibraryConnected, evssCanConnectLibrary */
 
 const Settings = (props) => {
 	const { attributes, setAttributes, clientId, nonce, activeIndex, setActiveIndex, updateSlide, setContentPopup, isPro, isFr } = props;
@@ -46,7 +46,7 @@ const Settings = (props) => {
 		<InspectorControls className='pevBlockSidebar'>
 			{/* <div className='pevInspectorInfo'></div> */}
 
-			<ImportBlockPreset {...{ plugin: 'swipe-slider', block: 'swipe-slider', ajaxHandles, clientId, nonce, importType: 'replace', isPro, planLink: evssPricingUrl || planLink, initialConnected: Boolean(evssLibraryConnected), showDisconnect: true }} />
+			<ImportBlockPreset {...{ plugin: 'swipe-slider', block: 'swipe-slider', ajaxHandles, clientId, nonce, importType: 'after', isPro, planLink: evssPricingUrl || planLink, initialConnected: Boolean(evssLibraryConnected), canConnect: Boolean(evssCanConnectLibrary), showDisconnect: true }} />
 
 			<TabPanel className='pevTabPanel' activeClass='activeTab' tabs={tabs}>{tab => <>
 				{'general' === tab.name && <>

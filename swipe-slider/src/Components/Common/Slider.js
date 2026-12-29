@@ -1,20 +1,31 @@
 import { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Virtual, Keyboard, Mousewheel, Navigation, Pagination, Scrollbar, Parallax, FreeMode, Zoom, A11y, Autoplay, EffectFade, EffectCube, EffectFlip, EffectCoverflow, EffectCards, EffectCreative } from 'swiper/modules';
+import { Virtual, Keyboard, Mousewheel, Navigation, Pagination, Scrollbar, Parallax, FreeMode, Zoom, A11y, Autoplay, EffectFade, EffectCreative } from 'swiper/modules';
+
 
 import { shouldSingleSlide } from '../../helper/functions';
 import { navIcons } from '../../helper/commonIcons';
 
 const Slider = ({ attributes, Content, initSlide = 0, isBackend = false, custom = {} }) => {
 	const { slides, options, design = {} } = attributes;
-	const { dir, direction, breakpoints, centeredSlides, initialSlide, grabCursor, slideToClickedSlide, loop, effect, fadeEffect, coverflowEffect, flipEffect, cubeEffect, cardsEffect, creativeEffect, speed, navigation, pagination, autoplay, scrollbar, freeMode, keyboard, mousewheel, accessibility } = options;
+	const { dir, direction, breakpoints, initialSlide, slideToClickedSlide, loop, effect, fadeEffect, creativeEffect, speed, navigation, pagination, autoplay, scrollbar, freeMode, keyboard, mousewheel, accessibility } = options;
+	
 	const { type: pageType, dynamicBullets } = pagination;
 	const { enabled: autoplayEnabled, ...autoplayOptions } = autoplay;
-	const { mode, addBlankSlides, additionalSlides } = loop;
+	const { mode } = loop;
+	
 	const { navigation: nav = {}, pagination: page = {}, scrollbar: scroll = {} } = design;
 	const { icon = 'chevron', iconSize = 44, placement = 'inside', position = 'center' } = nav;
 	const { side = 'bottom' } = page;
 	const { position: scrollPos = 'end' } = scroll;
+
+	// The free version has no Pro effects or pagination types, so designs that use them fall back to the free ones.
+	let activeEffect = ['cube', 'flip', 'coverflow', 'cards'].includes(effect) ? 'slide' : effect;
+	let paginationProps = ['background', 'number'].includes(pageType) ? { ...pagination, type: 'bullets' } : pagination;
+	
+
+	const premiumProps = {};
+	
 
 	const navPrevRef = useRef(null);
 	const navNextRef = useRef(null);
@@ -22,51 +33,38 @@ const Slider = ({ attributes, Content, initSlide = 0, isBackend = false, custom 
 	// Breakpoint
 	const responsiveProps = isBackend ? { slidesPerView: breakpoints[custom.breakOpt].slidesPerView, spaceBetween: breakpoints[custom.breakOpt].spaceBetween } : { breakpoints }
 
-	const singleSlideResponsiveProps = shouldSingleSlide(effect) ? { slidesPerView: 1, spaceBetween: 0 } : responsiveProps;
+	const singleSlideResponsiveProps = shouldSingleSlide(activeEffect) ? { slidesPerView: 1, spaceBetween: 0 } : responsiveProps;
 
-	const dynamicSideFilter = ('bullets' === pageType && dynamicBullets) ? ('vertical' === direction ? (side.includes('top', 'left') ? 'left' : 'right') : (side.includes('top', 'left') ? 'top' : 'bottom')) : side;
+	const isFirstSide = ['top', 'left'].includes(side);
+	const dynamicSideFilter = ('bullets' === pageType && dynamicBullets) ? ('vertical' === direction ? (isFirstSide ? 'left' : 'right') : (isFirstSide ? 'top' : 'bottom')) : side;
 
 	return <Swiper
 		className={`swiper-${direction} ${navigation.enabled ? 'hasNav' : ''} ${'outside' === placement ? 'navOutside' : ''} page-${dynamicSideFilter} scrollbar-${scrollPos}`}
 		dir={dir}
 		direction={direction}
 		{...singleSlideResponsiveProps}
-		centeredSlides={centeredSlides}
+		{...premiumProps}
 		initialSlide={isBackend ? initSlide : initialSlide}
-		grabCursor={grabCursor}
 		slideToClickedSlide={slideToClickedSlide}
 		loop={mode === 'loop'}
 		rewind={mode === 'rewind'}
-		loopAddBlankSlides={addBlankSlides}
-		loopAdditionalSlides={additionalSlides}
-		effect={effect}
+		effect={activeEffect}
 		fadeEffect={fadeEffect}
-		coverflowEffect={coverflowEffect}
-		flipEffect={flipEffect}
-		cubeEffect={cubeEffect}
-		cardsEffect={cardsEffect}
 		creativeEffect={creativeEffect}
 		speed={speed}
 		navigation={{
 			...navigation,
 			prevEl: navPrevRef.current,
-			nextEl: navNextRef.current,
-			hideOnClick: true
+			nextEl: navNextRef.current
 		}}
-		pagination={['background', 'number'].includes(pageType) ? {
-			...pagination,
-			type: 'bullets',
-			clickable: true,
-			dynamicBullets: false,
-			renderBullet: (index, className) => `<span class='${className} ${pageType} page${index + 1}'>${'number' === pageType ? index + 1 : ''}</span>`
-		} : pagination}
+		pagination={paginationProps}
 		scrollbar={scrollbar}
 		freeMode={freeMode}
 		keyboard={keyboard}
 		mousewheel={mousewheel}
-		accessibility={accessibility}
+		a11y={{ enabled: accessibility?.enabled ?? true }}
 		autoplay={autoplayEnabled && !isBackend ? autoplayOptions : false}
-		modules={[EffectFade, EffectCube, EffectCoverflow, EffectFlip, EffectCards, EffectCreative, Navigation, Pagination, Autoplay, Scrollbar, FreeMode, Keyboard, Mousewheel, Parallax, A11y, Zoom, Virtual]}
+		modules={[EffectFade,  EffectCreative, Navigation, Pagination, Autoplay, Scrollbar, FreeMode, Keyboard, Mousewheel, Parallax, A11y, Zoom, Virtual]}
 		onInit={(swiper) => {
 			swiper.params.navigation.prevEl = navPrevRef.current;
 			swiper.params.navigation.nextEl = navNextRef.current;

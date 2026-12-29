@@ -7,6 +7,8 @@ const Slides = (props) => {
 	const { attributes, setAttributes, setActiveIndex, updateSlide, setContentPopup } = props;
 	const { slides } = attributes;
 
+	const updateSlides = val => setAttributes({ slides: val });
+
 	return <PanelBody className='pevPanelBody' title={__('Manage Slides', 'swipe-slider')}>
 		{slides.map((slide, index) => {
 			const { background, content, contentStyle = {} } = slide;
@@ -51,12 +53,12 @@ const Slides = (props) => {
 				</>}
 
 
-				<ItemAction attributes={attributes} setAttributes={setAttributes} property='slides' index={index} setActiveIndex={setActiveIndex} />
+				<ItemAction value={slides} onChange={updateSlides} index={index} setActiveIndex={setActiveIndex} />
 			</PanelBody>
 		})}
 
 
-		<AddItem attributes={attributes} setAttributes={setAttributes} property='slides' newItem={{
+		<AddItem value={slides} onChange={updateSlides} newItem={{
 			'background': 'background-color: #495057;',
 			'content': ''
 		}} itemName='Slide' setActiveIndex={setActiveIndex} />

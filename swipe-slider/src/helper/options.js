@@ -36,27 +36,15 @@ export const loopModes = [
 export const effects = [
 	{ label: __('Slide', 'swipe-slider'), value: 'slide' },
 	{ label: __('Fade', 'swipe-slider'), value: 'fade' },
-	{ label: __('Cube', 'swipe-slider'), value: 'cube' },
-	{ label: __('Flip', 'swipe-slider'), value: 'flip' },
-	{ label: __('Coverflow', 'swipe-slider'), value: 'coverflow' },
-	{ label: __('Cards', 'swipe-slider'), value: 'cards' },
+	
 	{ label: __('Creative', 'swipe-slider'), value: 'creative' },
 ];
-export const presets = [
-	{ label: __('Default', 'swipe-slider'), value: 'default' },
-	{ label: __('Preset 1', 'swipe-slider'), value: 'preset1' },
-	{ label: __('Preset 2', 'swipe-slider'), value: 'preset2' },
-	{ label: __('Preset 3', 'swipe-slider'), value: 'preset3' },
-	{ label: __('Preset 4', 'swipe-slider'), value: 'preset4' },
-	{ label: __('Preset 5', 'swipe-slider'), value: 'preset5' },
-	{ label: __('Preset 6', 'swipe-slider'), value: 'preset6' }
-];
+
 export const timingFunctions = [
 	{ label: __('Ease', 'swipe-slider'), value: 'cubic-bezier(0.25, 0.1, 0.25, 1.0)' },
 	{ label: __('Ease In', 'swipe-slider'), value: 'cubic-bezier(0.42, 0, 1.0, 1.0)' },
 	{ label: __('Ease Out', 'swipe-slider'), value: 'cubic-bezier(0, 0, 0.58, 1.0)' },
-	{ label: __('Ease In Out', 'swipe-slider'), value: 'cubic-bezier(0.42, 0, 0.58, 1.0)' },
-	{ label: __('Linear', 'swipe-slider'), value: 'cubic-bezier(0.0, 0.0, 1.0, 1.0)' }
+	
 ];
 
 export const navIconsOptions = [

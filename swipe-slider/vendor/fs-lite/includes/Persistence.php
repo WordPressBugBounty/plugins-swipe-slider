@@ -74,9 +74,18 @@ if ( ! trait_exists( __NAMESPACE__ . '\\Persistence' ) ) {
 			$this->save_accounts( $accounts );
 		}
 
+		private function delete_plugin_data( $key ) {
+			$accounts = $this->get_accounts();
+			if ( isset( $accounts['plugin_data'][ $this->slug ][ $key ] ) ) {
+				unset( $accounts['plugin_data'][ $this->slug ][ $key ] );
+				$this->save_accounts( $accounts );
+			}
+		}
+
 		public function handle_activation( $plugin ) {
 			if ( $plugin === $this->plugin_basename || ( $this->is_theme() && \false !== \strpos( $plugin, $this->slug ) ) ) {
 				\set_transient( 'fs_was_activated_' . $this->slug, true, 30 );
+				$this->delete_plugin_data( 'uninstall_reason' ); // The plugin is in use again.
 				if ( ! $this->get_plugin_data( 'activation_timestamp' ) ) {
 					$this->set_plugin_data( 'activation_timestamp', \time() );
 				}

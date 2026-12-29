@@ -12,12 +12,9 @@ import { doubleArrow, effectIcon, rotateIcon, truckMoving } from '../../../../he
 
 const Effects = ({ attributes, setAttributes, updateObject, proProps, isFr }) => {
 	const { options, design = {} } = attributes;
-	const { effect, fadeEffect, cubeEffect, flipEffect, coverflowEffect, cardsEffect, creativeEffect, speed, timingFunction = 'cubic-bezier(0.25, 0.1, 0.25, 1.0)' } = options;
+	const { effect, fadeEffect, creativeEffect, speed, timingFunction = 'cubic-bezier(0.25, 0.1, 0.25, 1.0)' } = options;
 	const { crossFade } = fadeEffect;
-	const { shadow, shadowOffset, shadowScale } = cubeEffect;
-	const { limitRotation } = flipEffect;
-	const { depth, rotate: coverflowRotate, scale, stretch, modifier } = coverflowEffect;
-	const { rotate: cardsRotate, perSlideOffset, perSlideRotate } = cardsEffect;
+	
 	const { creative = {} } = design;
 	const { preset = 'default' } = creative;
 

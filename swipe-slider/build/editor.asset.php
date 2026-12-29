@@ -10,5 +10,5 @@
 		'wp-i18n',
 		'wp-keyboard-shortcuts'
 	),
-	'version' => 'df854daa3118d4bce6a5'
+	'version' => '658f813cd9d8c844cd50'
 );

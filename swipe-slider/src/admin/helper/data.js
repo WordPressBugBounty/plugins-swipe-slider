@@ -1,45 +1,105 @@
 import logoImg from '../../assets/logo.svg';
 
+// Colors, texts and buttons of the dashboard pages
+export const dashboard = {
+	colors: {
+		accent: '#ffa28f',
+		dark: '#905a5e',
+		light: '#ffbeb1',
+		soft: '#fff2ef',
+		background: '#fff6f4'
+	},
+	hero: {
+		title: 'Create your first slider',
+		description: 'Give each slide its own background and content, then add effects, autoplay, arrows and pagination.',
+		search: 'Swipe Slider',
+		buttons: [
+			{ label: 'Create a page', href: 'post-new.php?post_type=page' },
+			{ label: 'Open an existing page', href: 'edit.php?post_type=page' }
+		]
+	},
+	guide: 'Go from an empty page to a published slider in four steps.',
+	itemName: 'slider'
+};
+
 export const docsSteps = [
 	{
-		icon: <svg key="plus" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-			<path d="M12 5V19M5 12H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-		</svg>,
-		title: 'Insert the Block & Add Slides',
-		content: `
-			Open any post or page editor. Click the + button and search for "Swipe Slider" (in the Widgets category). Add the block to your canvas, then add slides — each slide supports a custom background (image, color, gradient) and inner content with its own color and background.
-		`
+		title: 'Add the block and slides',
+		summary: 'Press + in the editor and search for “Swipe Slider”.',
+		content: 'Open any post or page in the editor. Click the + button and search for “Swipe Slider” (in the Widgets category). Add the block, then add slides. Each slide can have its own background, colors and content.',
+		figure: { type: 'inserter', label: 'Swipe Slider found in the block inserter', name: 'Swipe Slider' }
 	},
 	{
-		icon: <svg key="settings" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-			<circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-			<path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-		</svg>,
-		title: 'Configure Slider Options',
-		content: `
-			Set slides per view and spacing per breakpoint (mobile, tablet, desktop). Choose a transition effect — Slide, Fade, Cube, Flip, Coverflow, Cards, or Creative. Enable Autoplay with delay, Loop mode, Navigation arrows, Pagination (bullets, fraction, progressbar), Scrollbar, Keyboard, and Mousewheel controls.
-		`
+		title: 'Set how it moves',
+		summary: 'Choose slides per view, the effect, autoplay and loop.',
+		content: 'Set slides per view and spacing for mobile, tablet and desktop. Choose a transition effect, then turn on autoplay, loop, arrows, pagination, the scrollbar, or keyboard and mouse wheel control.',
+		figure: {
+			type: 'panel',
+			label: 'Slider settings with effect, autoplay and loop, next to slides per view',
+			panels: [
+				{
+					title: 'Slider',
+					fields: [
+						{ label: 'Effect', value: 'Fade' },
+						{ type: 'toggle', label: 'Autoplay', isOn: true },
+						{ type: 'toggle', label: 'Loop', isOn: true },
+						{ type: 'toggle', label: 'Mouse wheel', isOn: false }
+					]
+				},
+				{
+					title: 'Slides per view',
+					fields: [
+						{ type: 'columns', label: 'Desktop', value: 3 },
+						{ type: 'columns', label: 'Tablet', value: 2 },
+						{ type: 'columns', label: 'Mobile', value: 1 }
+					]
+				}
+			]
+		}
 	},
 	{
-		icon: <svg key="template" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-			<rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-			<path d="M3 9H21M9 3V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-		</svg>,
-		title: 'Style the Slider & Import Presets',
-		content: `
-			Set the slider Width and Height per breakpoint, and content alignment (horizontal, vertical, text). Style each slide with padding, border, and radius. Customize navigation arrows (icon, size, color, placement) and pagination (size, color, gap, radius). Use the built-in "Import Preset / Pattern / Demo" option in the block sidebar to instantly apply a ready-made slider design from the library.
-		`
+		title: 'Style it or import a preset',
+		summary: 'Change the arrows and dots, or start from a ready-made slider.',
+		content: 'Set the width, height and alignment for each screen size, and style the arrows and pagination. To start from a ready-made slider, use <strong>Import Preset / Pattern / Demo</strong> in the block sidebar.',
+		figure: {
+			type: 'panel',
+			label: 'Style settings for arrows and pagination',
+			panels: [
+				{
+					title: 'Navigation',
+					fields: [
+						{ type: 'colors', label: 'Arrow color', colors: ['accent', 'dark', 'light'] },
+						{ type: 'range', label: 'Arrow size', value: 40 },
+						{ type: 'choice', label: 'Pagination', value: 'Bullets', options: ['Bullets', 'Fraction', 'Progress'] }
+					]
+				}
+			]
+		}
 	},
 	{
-		icon: '',
-		title: 'Preview & Publish',
-		content: `
-			Toggle between desktop, tablet, and mobile views to check the slider looks great at every size. Verify autoplay, navigation, and effects work as expected, then click Publish to go live.
-		`
-	},
+		title: 'Preview and publish',
+		summary: 'Check desktop, tablet and mobile, then publish.',
+		content: 'Switch between the desktop, tablet and mobile previews. Check that autoplay, arrows and effects work as you expect, then publish the page.',
+		figure: { type: 'publish', label: 'Finished slider and the Publish button' }
+	}
 ];
 
 export const releaseTimeline = [
+	{
+		version: '0.25',
+		date: '30th December 26',
+		notes: [
+			`<strong>Update:</strong> The default slide images are now included in the plugin instead of loading from another site. Sliders that still use the default slides will show the new images.`,
+			`<strong>Security:</strong> Only administrators can connect or disconnect the Design Library, and the block output is escaped better.`,
+			`<strong>Fix:</strong> Opting out now fully stops usage reports to Freemius.`,
+			`<strong>Update:</strong> Imported designs are now added right after the current slider, instead of replacing it.`,
+			`<strong>Fix:</strong> Imported designs now copy their images to your Media Library, and repeated clicks no longer import a design twice.`,
+			`<strong>Fix:</strong> The Duplicate, Remove, and Add New Slide buttons work again.`,
+			`<strong>Fix:</strong> Both arrows work again when the direction is Right to Left.`,
+			`<strong>Improve:</strong> Redesigned dashboard with an illustrated start guide, an easier support page, and clearer pricing.`,
+			`<strong>Update:</strong> Requires WordPress 6.6 or newer.`
+		]
+	},
 	{
 		version: '0.24',
 		date: '19th December 26',
@@ -90,21 +150,15 @@ export const releaseTimeline = [
 ];
 
 export const proAdvertise = {
-	title: 'Unlock Pro Features',
-	description: 'Upgrade to Pro to access advanced features and templates.',
+	description: 'Swipe Slider is free to use. Pro adds more effects, patterns and controls. Pro Plus adds priority support.',
 	features: [
-		`Premium Patterns & Professionally Crafted Presets`,
-		`Advanced 3-D Effects: Cube, Flip, Coverflow & Cards`,
-		`Interactive Autoplay & Creative Transition Controls`,
-		`Custom Navigation, Pagination & Scrollbar Styling`,
-		`Advanced Mousewheel, Keyboard & Sensitivity Options`,
-		`Centered Sliders & Enhanced Mobile Touch Interactions`
-	],
-	button: {
-		text: 'Upgrade to Pro',
-		link: '#pricing'
-	}
-}
+		'Premium patterns and presets',
+		'3-D effects: Cube, Flip, Coverflow and Cards',
+		'Custom arrow, dot and scrollbar styles',
+		'Mouse wheel and keyboard sensitivity',
+		'Centered sliders'
+	]
+};
 
 export const freemius = {
 	id: '15953',
@@ -114,6 +168,7 @@ export const freemius = {
 	title: 'Swipe Slider',
 	icon: logoImg,
 	money_back_period: 14,
+	money_back_period_monthly: 7,
 	plans: [
 		{
 			id: '26592',
@@ -244,27 +299,27 @@ export const freemius = {
 				{
 					id: '32653',
 					licenses: 1,
-					monthly: 2.99,
-					annual: 14.99,
-					lifetime: 39.99,
+					monthly: null,
+					annual: 19.99,
+					lifetime: 59.99,
 					is_hidden: false,
 					currency: 'usd'
 				},
 				{
 					id: '32654',
 					licenses: 3,
-					monthly: 3.99,
-					annual: 29.99,
-					lifetime: 79.99,
+					monthly: null,
+					annual: 39.99,
+					lifetime: 119.99,
 					is_hidden: false,
 					currency: 'usd'
 				},
 				{
 					id: '33060',
 					licenses: 10,
-					monthly: 5.99,
-					annual: 59.99,
-					lifetime: 179.99,
+					monthly: null,
+					annual: 79.99,
+					lifetime: 239.99,
 					is_hidden: false,
 					currency: 'usd'
 				}
@@ -384,7 +439,7 @@ export const freemius = {
 				},
 				{
 					id: '18350',
-					title: 'Unlock professionally crafted patterns for dynamic, high-impact ',
+					title: 'Unlock professionally crafted patterns for dynamic, high-impact sliders',
 					description: null,
 					is_featured: true,
 					value: ''
@@ -487,27 +542,27 @@ export const freemius = {
 				{
 					id: '32656',
 					licenses: 1,
-					monthly: 3.99,
-					annual: 19.99,
-					lifetime: 49.99,
+					monthly: null,
+					annual: 24.99,
+					lifetime: 74.99,
 					is_hidden: false,
 					currency: 'usd'
 				},
 				{
 					id: '32657',
 					licenses: 3,
-					monthly: 4.99,
-					annual: 39.99,
-					lifetime: 99.99,
+					monthly: null,
+					annual: 49.99,
+					lifetime: 149.99,
 					is_hidden: false,
 					currency: 'usd'
 				},
 				{
 					id: '33061',
 					licenses: 10,
-					monthly: 6.99,
-					annual: 69.99,
-					lifetime: 199.99,
+					monthly: null,
+					annual: 99.99,
+					lifetime: 299.99,
 					is_hidden: false,
 					currency: 'usd'
 				}
@@ -627,7 +682,7 @@ export const freemius = {
 				},
 				{
 					id: '18350',
-					title: 'Unlock professionally crafted patterns for dynamic, high-impact ',
+					title: 'Unlock professionally crafted patterns for dynamic, high-impact sliders',
 					description: null,
 					is_featured: true,
 					value: ''

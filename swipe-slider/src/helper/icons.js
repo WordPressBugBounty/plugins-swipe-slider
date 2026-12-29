@@ -1,9 +1,40 @@
-export const sliderIcon = <svg xmlns='http://www.w3.org/2000/svg' className='pevBlockIcon' viewBox='0 0 32 28'>
-	<path d='m29 0h-26c-1.7 0-3 1.3-3 3v16c0 1.7 1.3 3 3 3h26c1.7 0 3-1.3 3-3v-16c0-1.7-1.3-3-3-3zm-21.3 12.3c0.4 0.4 0.4 1 0 1.4-0.2 0.2-0.4 0.3-0.7 0.3-0.3 0-0.5-0.1-0.7-0.3l-2-2c-0.4-0.4-0.4-1 0-1.4l2-2c0.4-0.4 1-0.4 1.4 0 0.4 0.4 0.4 1 0 1.4l-1.3 1.3zm20-0.6l-2 2c-0.2 0.2-0.4 0.3-0.7 0.3-0.3 0-0.5-0.1-0.7-0.3-0.4-0.4-0.4-1 0-1.4l1.3-1.3-1.3-1.3c-0.4-0.4-0.4-1 0-1.4 0.4-0.4 1-0.4 1.4 0l2 2c0.4 0.4 0.4 1 0 1.4z' />
-	<circle cx='12' cy='26' r='1.2' />
-	<circle cx='16' cy='26' r='1.6' />
-	<circle cx='20' cy='26' r='1.2' />
-</svg>
+export const sliderIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='41 40 174 174' aria-hidden='true' focusable='false'>
+	<style>{`
+		.evssIconStrip {
+			animation: evssIconStrip 4.4s cubic-bezier(.5, 0, .2, 1) infinite;
+		}
+
+		@keyframes evssIconStrip {
+			0%, 34% {
+				transform: translateX(0);
+			}
+			84%, 100% {
+				transform: translateX(-136px);
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.evssIconStrip {
+				animation: none;
+			}
+		}
+	`}</style>
+
+	<g className='evssIconStrip'>
+		{[-68, 68, 204, 340].map(x => <g key={x} transform={`translate(${x} 0)`}>
+			<rect x='0' y='58' width='120' height='104' rx='16' fill='#ffffff' stroke='#ffbeb1' strokeWidth='5' />
+			<rect x='14' y='72' width='92' height='44' rx='10' fill='#ffa28f' />
+			<rect x='14' y='128' width='68' height='9' rx='4.5' fill='#905a5e' />
+			<rect x='14' y='143' width='46' height='9' rx='4.5' fill='#d8d8de' />
+		</g>)}
+	</g>
+
+	<circle cx='78' cy='192' r='6' fill='#d8d8de' />
+	<circle cx='102' cy='192' r='6' fill='#d8d8de' />
+	<rect x='118' y='186' width='20' height='12' rx='6' fill='#ffa28f' />
+	<circle cx='154' cy='192' r='6' fill='#d8d8de' />
+	<circle cx='178' cy='192' r='6' fill='#d8d8de' />
+</svg>;
 
 export const gearIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>
 	<path d='M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z' />
